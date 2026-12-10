@@ -13,11 +13,11 @@
 
 signer: Sachi Kothari
 date: 2026-12-10
-summary: 5 signed with limits, 1 held (walking_surface_clear_width)
+summary: 6 signed with limits (walking_surface_clear_width after a hold)
 # Applied to the rule files on 2026-12-10. The entrances limits gained the clause
 # "entrance doors are not confirmed to be on an accessible route", matching its
-# checklist item marked as an issue. The walking-surface change (proves: fail_only)
-# is made; that rule waits for its re-review.
+# checklist item marked as an issue. The walking-surface rule was held, changed to
+# proves: fail_only, re-reviewed and signed the same day.
 
 rules:
   - file: rules/ada_2010/door_clear_width.yaml
@@ -115,26 +115,23 @@ rules:
   - file: rules/ada_2010/walking_surface_clear_width.yaml
     id: ada2010.walking-surface-clear-width
     section: "403.5.1"
-    decision: hold
+    decision: sign_with_limits
     checklist: {values: ok, proves: ok, selection: ok, turns: ok, applies: ok}
-    limits: null
+    limits: >-
+      Every corridor is selected, not only those on an accessible route, so a
+      service corridor can fail; 180 degree turns, passing spaces and protruding
+      objects are not checked.
     notes: >-
-      Change proves from both to fail_only. A pass ignores 180 degree turns
-      (403.5.2), passing spaces (403.5.3) and protruding objects (307.5), none of
-      which the tool checks. Update eval/compliance/expected.yaml so the wide
-      fixture's corridor expects unknown instead of pass. Values and quotes match
-      403.5.1 and its exception. Also known: every corridor is selected, not only
-      corridors on an accessible route, so a service corridor can get a fail the
-      Standards don't require. The employee work area exception is not applied
-      [L1315]; leaving it out can only make the tool stricter.
-    verified_by: null
-    after_change:
-      decision: sign_with_limits
-      limits: >-
-        Every corridor is selected, not only those on an accessible route, so a
-        service corridor can fail; 180 degree turns, passing spaces and protruding
-        objects are not checked.
-      note: Re-review on the sign-off page after the change; do not write verified_by until then.
+      First held on 2026-12-10: change proves from both to fail_only, because a
+      pass ignored 180 degree turns (403.5.2), passing spaces (403.5.3) and
+      protruding objects (307.5), none of which the tool checks; and update
+      eval/compliance/expected.yaml so the wide fixture's corridor expects
+      unknown. Both changes were made the same day, and the rule was re-reviewed
+      and signed: a fail is still proof, because the unchecked requirements only
+      ever add width. Values and quotes match 403.5.1 and its exception. The
+      employee work area exception is not applied [L1315]; leaving it out can only
+      make the tool stricter.
+    verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: Every corridor is selected, not only those on an accessible route, so a service corridor can fail; 180 degree turns, passing spaces and protruding objects are not checked. Earlier model checks: docs/rule_verification.md"
 
   - file: rules/ada_2010/toilet_room_turning_space.yaml
     id: ada2010.toilet-room-turning-space

@@ -4,7 +4,7 @@ This file records who has checked the rule files under `rules/` against their so
 
 ## Status
 
-**Five of the seven ADA rules are author-verified, each with stated limits.** Sachi Kothari checked them against the 2010 ADA Standards on ada.gov and the stored snapshot on 2026-12-10. The full record, with the checklist, notes and follow-ups for each rule, is [signoffs/ada_2010.yaml](signoffs/ada_2010.yaml).
+**Six of the seven ADA rules are author-verified, each with stated limits.** Sachi Kothari checked them against the 2010 ADA Standards on ada.gov and the stored snapshot on 2026-12-10. The full record, with the checklist, notes and follow-ups for each rule, is [signoffs/ada_2010.yaml](signoffs/ada_2010.yaml).
 
 | Rule file | Section | Author decision | Limits accepted (also in the rule's `verified_by`) |
 |---|---|---|---|
@@ -13,16 +13,16 @@ This file records who has checked the rule files under `rules/` against their so
 | `scoping_entrances.yaml` | 206.4.1 | Signed with limits | Every exterior door counts as a public entrance and each door counts on its own, so the 60 percent share can be off either way; entrance doors are not confirmed to be on an accessible route; a group pass covers only the door checks that run. |
 | `accessible_route.yaml` | 206.2.4 | Signed with limits | A fail can be reported for a room that is exempt or not otherwise connected by a circulation path; the route check considers only door clear width, so corridors, level changes and maneuvering are not checked. |
 | `toilet_room_turning_space.yaml` | 603.2.1 | Signed with limits | Knee and toe clearance under modelled fixtures is not credited and the 213.2 exceptions are not applied, so a room that complies, or need not, can show a fail; only rooms typed bathroom are checked. |
-| `walking_surface_clear_width.yaml` | 403.5.1 | **Held** | Not signed. The author asked for `proves: both` to become `fail_only`, because a pass ignored 180 degree turns (403.5.2), passing spaces (403.5.3) and protruding objects (307.5). That change was made on 2026-12-10; the rule waits for its re-review. |
+| `walking_surface_clear_width.yaml` | 403.5.1 | Signed with limits, after a hold | Every corridor is selected, not only those on an accessible route, so a service corridor can fail; 180 degree turns, passing spaces and protruding objects are not checked. First held so that `proves: both` became `fail_only`, because a pass ignored 180 degree turns (403.5.2), passing spaces (403.5.3) and protruding objects (307.5); signed on re-review the same day. |
 | `door_maneuvering_clearance.yaml` | 404.2.4.1 | Not reviewed | Waits on decision 12 (the open discrepancy below) and decision 6 (double-leaf doors). |
 
-The rules still unsigned keep `verified_by: "Not author-verified. ..."`. Their `status: verified` means only that every value and quote is machine-matched to the snapshot.
+The rule still unsigned keeps `verified_by: "Not author-verified. ..."`. Its `status: verified` means only that every value and quote is machine-matched to the snapshot.
 
 | Check | Date | Done by | Method |
 |---|---|---|---|
 | First | 2026-11-05 | Claude Code (model not recorded) | Read each value from the ada.gov text. Every quote is matched to the stored snapshot by `quote_problems` in the test suite. |
 | Second | 2026-11-22 | Claude Opus, run as a separate agent | Read all seven rule files and the snapshot [rules/sources/ada_2010/2010-ada-standards.txt](../rules/sources/ada_2010/2010-ada-standards.txt). It was not shown the first check's conclusions, was told not to rely on memory of the standard, and changed no files. |
-| Third | 2026-12-10 | Sachi Kothari (author) | Reviewed six rules one at a time against ada.gov and the snapshot, with a five-item checklist per rule and a recorded decision. Discussed on a review page where a language model answered questions and looked up the stored text; the decisions are the author's. |
+| Third | 2026-12-10 | Sachi Kothari (author) | Reviewed six rules one at a time, re-reviewing the walking-surface rule after its change, against ada.gov and the snapshot, with a five-item checklist per rule and a recorded decision. Discussed on a review page where a language model answered questions and looked up the stored text; the decisions are the author's. |
 
 The first two checks were done by language models. They are evidence for the author's check, not a replacement for it.
 
