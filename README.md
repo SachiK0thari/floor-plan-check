@@ -27,7 +27,7 @@ Every figure here comes from a file in [eval/reports/](eval/reports/) or [traini
 | Injected drawing text that reached a prompt, 2 adversarial plans | none: prompts byte-identical to the clean plans, verdicts unchanged |
 | Citation support, hand-labelled: prompts whose every explanation is backed by its source | 32 of 35 (77.6% to 97.0%) |
 
-A sentence about the code is judged against the section it cites, and a sentence about what the check found against the finding the model was given. The three unsupported prompts have two causes: the model gives the wrong reason why a result is open (two prompts), or draws on an exception but cites the rule's own section (one). Both are prompt changes to make next. All 103 explanations were labelled by the author; for 14 of them, re-judged after the criterion was written down, the author adopted labels suggested by Claude Code.
+A sentence about the code is judged against the section it cites, and a sentence about what the check found against the finding the model was given. The three unsupported prompts have two causes: the model gives the wrong reason why a result is open (two prompts), or draws on an exception but cites the rule's own section (one). Both are prompt changes to make next. All 103 explanations were labelled by the author.
 
 **Segmentation** (in progress, not yet connected to the checks). A U-Net with a ResNet-34 encoder trained on CubiCasa5K; test split, 400 plans: IoU wall 0.792, door 0.699, window 0.788, room 0.914. Temperature scaling lowers the pixel-level expected calibration error from 0.021 to 0.006. The paper's figures (wall 0.730, door 0.536, window 0.668) use a different class set, so the comparison is indicative only.
 

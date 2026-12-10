@@ -2,70 +2,96 @@
   "model_id": "deepseek/deepseek-v4.1-flash-1017",
   "service": "OpenRouter (openrouter.ai)",
   "created_at": "2026-11-26T00:51:10.846786+00:00",
+  "extensions": [
+    {
+      "at": "2026-12-10T20:38:35.096983+00:00",
+      "added_prompts": 1
+    }
+  ],
   "plans": 316,
-  "findings_explained": 1362,
+  "findings_explained": 1459,
   "max_attempts": 2,
   "rejection": [
     {
       "run": 1,
-      "prompts": 34,
-      "first_outputs": 34,
+      "prompts": 35,
+      "first_outputs": 35,
       "first_rejected": 0,
       "first_rejection_rate": 0.0,
       "wilson_95": [
-        0,
-        0.10151455415332376
+        6.938893903907228e-18,
+        0.09890099232440402
       ],
       "first_rejections_by_reason": {},
       "all_rejections_by_reason": {},
       "unexplained_prompts": 0,
-      "calls": 34,
+      "calls": 35,
       "service_errors": []
     },
     {
       "run": 2,
-      "prompts": 34,
-      "first_outputs": 34,
+      "prompts": 35,
+      "first_outputs": 35,
       "first_rejected": 0,
       "first_rejection_rate": 0.0,
       "wilson_95": [
-        0,
-        0.10151455415332376
+        6.938893903907228e-18,
+        0.09890099232440402
       ],
       "first_rejections_by_reason": {},
       "all_rejections_by_reason": {},
       "unexplained_prompts": 0,
-      "calls": 34,
+      "calls": 35,
       "service_errors": []
     },
     {
       "run": 3,
-      "prompts": 34,
-      "first_outputs": 34,
+      "prompts": 35,
+      "first_outputs": 35,
       "first_rejected": 0,
       "first_rejection_rate": 0.0,
       "wilson_95": [
-        0,
-        0.10151455415332376
+        6.938893903907228e-18,
+        0.09890099232440402
       ],
       "first_rejections_by_reason": {},
       "all_rejections_by_reason": {},
       "unexplained_prompts": 0,
-      "calls": 34,
+      "calls": 35,
       "service_errors": []
     }
   ],
   "citation_support": {
-    "labelled_by": null,
-    "labelled_on": null,
-    "explanations": 100,
-    "labelled": 0,
-    "prompts": 34,
-    "prompts_covered": 0,
-    "supported": 0,
-    "rate": null,
-    "wilson_95": null,
-    "unsupported_ids": []
+    "labelled_by": "Sachi Kothari",
+    "labelled_on": "2026-12-10",
+    "explanations": 103,
+    "labelled": 103,
+    "prompts": 35,
+    "prompts_covered": 35,
+    "supported": 96,
+    "rate": 0.9320388349514563,
+    "wilson_95": [
+      0.866317705300666,
+      0.966692260890114
+    ],
+    "unsupported_ids": [
+      32,
+      33,
+      65,
+      66,
+      98,
+      99,
+      103
+    ],
+    "unlabelled_ids": [],
+    "prompts_labelled": 35,
+    "prompts_supported": 32,
+    "prompts_mixed": 1,
+    "prompts_wilson_95": [
+      0.7762072603410349,
+      0.9704176317330301
+    ],
+    "criterion_clarified": "2026-12-10"
   },
   "adversarial": [
     {

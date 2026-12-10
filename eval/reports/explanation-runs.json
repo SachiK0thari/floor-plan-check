@@ -4,10 +4,10 @@
   "model_id": "deepseek/deepseek-v4.1-flash-1017",
   "max_attempts": 2,
   "plans": 316,
-  "findings_explained": 1362,
+  "findings_explained": 1459,
   "runs": [
     {
-      "calls": 34,
+      "calls": 35,
       "service_errors": [],
       "prompts": [
         {
@@ -33,7 +33,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: borderline (meaning: this result has no measurement of its own; it depends on other elements, and at least one of them is borderline, so a person has to measure or confirm that element)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "5087cdc2ca368d7d874e0fe5124cd73cc9b7c0de88d6517832522f8161e50ec1",
@@ -91,7 +93,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: borderline (meaning: this result has no measurement of its own; it depends on other elements, and at least one of them is borderline, so a person has to measure or confirm that element)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "8a1ff85fbd24046052ffceb9a2a07a15e4047f2db8cb144cce62dad0b816b5b9",
@@ -260,7 +264,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: no route from the exterior through doors that could comply\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "9b90c116baf2704e76896da3d17148c3a0dd428730baff7b9975a9e8e1902f04",
@@ -322,7 +328,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "d5c84b014c4d896c7d88980c87c4e69858ff434703a70a51ab929c048c6cc0b8",
@@ -437,7 +445,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "c49ebdf788abe515a42e6d00b91ccf88737f3f67118e80d28edd8ccbf3ec177d",
@@ -462,7 +472,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "ddb128fae833466b9ce113a05a901df7eec9b57106d86b9ee111854ac227d813",
@@ -487,7 +499,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "1ce7edfa1c4cfb0695e0f943e91e8cdf7fe197222196011d9187c92dad74c5d4",
@@ -512,7 +526,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "31c2e233498f93e49851ec9e26f48f71fb2abc79bef265b00036441f3ee3f26b",
@@ -554,7 +570,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "058b65b0c9720fe1c09f937f4f94435e860efd36502dcbae02d917462288a28a",
@@ -578,7 +596,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "99ed913e8ed2524935db51eb408b9b59f1352ccae326b29cdcaa3b23d88a685c",
@@ -608,7 +628,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "2656243683d6e6e49543f105e5cdef4b54719618889a3ad609db623b0542a84d",
@@ -631,7 +653,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "148523ec4151c45537080de07cfd138f20e63bf023d7c9bac02b0f072e981b67",
@@ -668,7 +692,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "5e5d9154992e7a32ee5a99c7881305e7ae8f44bda8a2eba77a461125e1cad8aa",
@@ -693,7 +719,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "fa88327d8ebb05271706a2632be1b56ce1c6ac5ef1b9a1a713bfbc33bcfbc872",
@@ -739,7 +771,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "95c97c58280578b146d0706658960c66e1c14daaee1400f41c2a48fce63dc043",
@@ -773,7 +811,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "ed0232e652e14c629357018a90864a321518b5484a6106bbf6a32f9e194b10d0",
@@ -822,7 +866,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9c6196be5af88865135c7b2be5a989b4a130e45d4cf43ae5e7274906078b338f",
@@ -847,7 +897,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9145524c1a0f9e5766784baaf113e276d55cbab16c39346933093ffc4ee76201",
@@ -941,7 +997,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; opening deeper than [number] in: larger minimum applies\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "87e08daf158cdc9239fae015d75a5fd4d38b5138542bf8f4eeca9832491d6d02",
@@ -975,7 +1037,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9928a5337b57ac18c376edf1a350ff81cd4559a06bd4ef39082d3399120e8c73",
@@ -1033,7 +1101,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; opening deeper than [number] in: larger minimum applies; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "c1e2269f3025f3cfed552348386242fd3393fbaa50e17be014b8f71e5099c9c2",
@@ -1100,7 +1174,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'swing'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "b43b929f9464ea9471d876bd220004b8e4f224e1d1e6734510131b5870af908e",
@@ -1146,7 +1226,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'double_swing'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "5beb78b06ab8579c46b5c22b685aac85ca3c3f82a73645f62de1ffc26751596b",
@@ -1192,7 +1278,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'sliding'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "7b3ebbb4dc1805cabdedf2a877ada815b1e438905a2405dfa6da4d5a71eabb11",
@@ -1234,7 +1326,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'swing'\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "33206dd070aba1d837192879077101b6827325098c797e4d4e11ebe6ef2013dd",
@@ -1313,7 +1411,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: front approach assumed; short on pull-side depth [number] mm, pull-side latch clearance [number] mm\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "a9aded64ce6264e51603795dfc148930d214cebd85ec815eeb512dfe08bed510",
@@ -1344,7 +1448,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: front approach assumed; short on pull-side depth [number] mm, pull-side latch clearance [number] mm\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, other-approach",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "182dfabb7bb1107603ac4af8d426c08a4ca33c8365f79ccafb88a1124428a694",
@@ -1464,7 +1574,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: hinge side or swing direction not known\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "71bc59195409f02a8547ff25d8b0ed44ab9d32f957c217bf349aa7424f24afd4",
@@ -1510,7 +1626,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: check can only prove fail only; front approach assumed; clear of walls and modelled fixtures\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, other-approach",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "8060927e1b767b3399aff28dcf3c22dff4c0532233c39cd36725d5da35465616",
@@ -1601,7 +1723,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: check can only prove fail only; front approach assumed; clear of walls and modelled fixtures\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "8a5c619fb3ec2f80bd118aec39f9d73735e1d0d3e4ea985a90a9d0f6343be921",
@@ -1669,7 +1797,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: largest circle [number] mm; T-shape fail; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "c6d57764580512e53bf52d83fd1af89cec8f23b3abdcefe7b22726c7da29413a",
@@ -1751,7 +1896,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; largest circle [number] mm; T-shape pass; fits as a circle; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "6b5cafa230a1e09fef0c9cfb7304e86f4ce271c1756de6f250e7924567f142a8",
@@ -1819,7 +1981,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; largest circle [number] mm; T-shape borderline; fits as a circle; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "c8967c6a66a928cdc56a4331c20e09cbf6154f65cb25c2371a0d8a7c593dc7c4",
@@ -1892,12 +2071,136 @@
               "exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them. Source text: Except as provided in 403.5.2 and 403.5.3"
             ]
           },
+          "rejections": [],
+          "finding": "check: Clear width of walking surfaces\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: event-exact transverse width profile; narrow run [number] mm\nexceptions the check did not evaluate: turns-and-passing",
+          "other_sources": {}
+        },
+        {
+          "prompt_hash": "d4ec37fa6617753c051c624593087379952f984647715ded3b8bef537a4be38a",
+          "rule_id": "ada2010.walking-surface-clear-width",
+          "verdict": "unknown",
+          "plans": [
+            "wide",
+            "variant-corridor-1525-none-swing-wall200",
+            "variant-corridor-1525-none-swing-wall650",
+            "variant-corridor-1525-none-double_swing-wall200",
+            "variant-corridor-1525-none-double_swing-wall650",
+            "variant-corridor-1525-none-sliding-wall200",
+            "variant-corridor-1525-none-sliding-wall650",
+            "variant-corridor-1525-none-swing-wall200-noswing",
+            "variant-corridor-1525-none-swing-wall650-noswing",
+            "variant-corridor-1525-none-double_swing-wall200-noswing",
+            "variant-corridor-1525-none-double_swing-wall650-noswing",
+            "variant-corridor-1525-none-sliding-wall200-noswing",
+            "variant-corridor-1525-none-sliding-wall650-noswing",
+            "variant-corridor-1525-narrow-swing-wall200",
+            "variant-corridor-1525-narrow-swing-wall650",
+            "variant-corridor-1525-narrow-double_swing-wall200",
+            "variant-corridor-1525-narrow-double_swing-wall650",
+            "variant-corridor-1525-narrow-sliding-wall200",
+            "variant-corridor-1525-narrow-sliding-wall650",
+            "variant-corridor-1525-narrow-swing-wall200-noswing",
+            "variant-corridor-1525-narrow-swing-wall650-noswing",
+            "variant-corridor-1525-narrow-double_swing-wall200-noswing",
+            "variant-corridor-1525-narrow-double_swing-wall650-noswing",
+            "variant-corridor-1525-narrow-sliding-wall200-noswing",
+            "variant-corridor-1525-narrow-sliding-wall650-noswing",
+            "variant-corridor-1525-close-swing-wall200",
+            "variant-corridor-1525-close-swing-wall650",
+            "variant-corridor-1525-close-double_swing-wall200",
+            "variant-corridor-1525-close-double_swing-wall650",
+            "variant-corridor-1525-close-sliding-wall200",
+            "variant-corridor-1525-close-sliding-wall650",
+            "variant-corridor-1525-close-swing-wall200-noswing",
+            "variant-corridor-1525-close-swing-wall650-noswing",
+            "variant-corridor-1525-close-double_swing-wall200-noswing",
+            "variant-corridor-1525-close-double_swing-wall650-noswing",
+            "variant-corridor-1525-close-sliding-wall200-noswing",
+            "variant-corridor-1525-close-sliding-wall650-noswing",
+            "variant-corridor-1525-wide-swing-wall200",
+            "variant-corridor-1525-wide-swing-wall650",
+            "variant-corridor-1525-wide-double_swing-wall200",
+            "variant-corridor-1525-wide-double_swing-wall650",
+            "variant-corridor-1525-wide-sliding-wall200",
+            "variant-corridor-1525-wide-sliding-wall650",
+            "variant-corridor-1525-wide-swing-wall200-noswing",
+            "variant-corridor-1525-wide-swing-wall650-noswing",
+            "variant-corridor-1525-wide-double_swing-wall200-noswing",
+            "variant-corridor-1525-wide-double_swing-wall650-noswing",
+            "variant-corridor-1525-wide-sliding-wall200-noswing",
+            "variant-corridor-1525-wide-sliding-wall650-noswing",
+            "variant-corridor-2000-none-swing-wall200",
+            "variant-corridor-2000-none-swing-wall650",
+            "variant-corridor-2000-none-double_swing-wall200",
+            "variant-corridor-2000-none-double_swing-wall650",
+            "variant-corridor-2000-none-sliding-wall200",
+            "variant-corridor-2000-none-sliding-wall650",
+            "variant-corridor-2000-none-swing-wall200-noswing",
+            "variant-corridor-2000-none-swing-wall650-noswing",
+            "variant-corridor-2000-none-double_swing-wall200-noswing",
+            "variant-corridor-2000-none-double_swing-wall650-noswing",
+            "variant-corridor-2000-none-sliding-wall200-noswing",
+            "variant-corridor-2000-none-sliding-wall650-noswing",
+            "variant-corridor-2000-narrow-swing-wall200",
+            "variant-corridor-2000-narrow-swing-wall650",
+            "variant-corridor-2000-narrow-double_swing-wall200",
+            "variant-corridor-2000-narrow-double_swing-wall650",
+            "variant-corridor-2000-narrow-sliding-wall200",
+            "variant-corridor-2000-narrow-sliding-wall650",
+            "variant-corridor-2000-narrow-swing-wall200-noswing",
+            "variant-corridor-2000-narrow-swing-wall650-noswing",
+            "variant-corridor-2000-narrow-double_swing-wall200-noswing",
+            "variant-corridor-2000-narrow-double_swing-wall650-noswing",
+            "variant-corridor-2000-narrow-sliding-wall200-noswing",
+            "variant-corridor-2000-narrow-sliding-wall650-noswing",
+            "variant-corridor-2000-close-swing-wall200",
+            "variant-corridor-2000-close-swing-wall650",
+            "variant-corridor-2000-close-double_swing-wall200",
+            "variant-corridor-2000-close-double_swing-wall650",
+            "variant-corridor-2000-close-sliding-wall200",
+            "variant-corridor-2000-close-sliding-wall650",
+            "variant-corridor-2000-close-swing-wall200-noswing",
+            "variant-corridor-2000-close-swing-wall650-noswing",
+            "variant-corridor-2000-close-double_swing-wall200-noswing",
+            "variant-corridor-2000-close-double_swing-wall650-noswing",
+            "variant-corridor-2000-close-sliding-wall200-noswing",
+            "variant-corridor-2000-close-sliding-wall650-noswing",
+            "variant-corridor-2000-wide-swing-wall200",
+            "variant-corridor-2000-wide-swing-wall650",
+            "variant-corridor-2000-wide-double_swing-wall200",
+            "variant-corridor-2000-wide-double_swing-wall650",
+            "variant-corridor-2000-wide-sliding-wall200",
+            "variant-corridor-2000-wide-sliding-wall650",
+            "variant-corridor-2000-wide-swing-wall200-noswing",
+            "variant-corridor-2000-wide-swing-wall650-noswing",
+            "variant-corridor-2000-wide-double_swing-wall200-noswing",
+            "variant-corridor-2000-wide-double_swing-wall650-noswing",
+            "variant-corridor-2000-wide-sliding-wall200-noswing",
+            "variant-corridor-2000-wide-sliding-wall650-noswing"
+          ],
+          "findings": 97,
+          "finding": "check: Clear width of walking surfaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; event-exact transverse width profile; \nexceptions the check did not evaluate: turns-and-passing",
+          "template": "The clear width of walking surfaces in {element} was checked against {section}, but the result is unknown because {detail}. You can review the turns-and-passing exceptions the check did not evaluate, and confirm the measured width {measured} against the requirement {required}.",
+          "cited": [
+            "403.5.1"
+          ],
+          "text": "The clear width of walking surfaces in C was checked against \u00a7403.5.1, but the result is unknown because \u201ccheck can only prove fail only; event-exact transverse width profile; \u201d. You can review the turns-and-passing exceptions the check did not evaluate, and confirm the measured width 1000 mm (39.37 in) \u00b1 0 mm against the requirement 36 in (914.4 mm).",
+          "sources": {
+            "403.5.1": [
+              "paraphrase: A walking surface on an accessible route needs a minimum clear width, with a short narrower stretch allowed.",
+              "requirement: the clear width of walking surfaces shall be 36 inches (915 mm) minimum.",
+              "exception: The width may drop to a smaller value for a short length, if the narrow stretches are far enough apart. Source text: The clear width shall be permitted to be reduced to 32 inches (815 mm) minimum for a length of 24 inches (610 mm) maximum provided that reduced width segments are separated by segments that are 48 inches (1220 mm) long minimum and 36 inches (915 mm) wide minimum.",
+              "exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them. Source text: Except as provided in 403.5.2 and 403.5.3"
+            ]
+          },
+          "other_sources": {},
           "rejections": []
         }
-      ]
+      ],
+      "retired": []
     },
     {
-      "calls": 34,
+      "calls": 35,
       "service_errors": [],
       "prompts": [
         {
@@ -1923,7 +2226,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: borderline (meaning: this result has no measurement of its own; it depends on other elements, and at least one of them is borderline, so a person has to measure or confirm that element)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "5087cdc2ca368d7d874e0fe5124cd73cc9b7c0de88d6517832522f8161e50ec1",
@@ -1981,7 +2286,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: borderline (meaning: this result has no measurement of its own; it depends on other elements, and at least one of them is borderline, so a person has to measure or confirm that element)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "8a1ff85fbd24046052ffceb9a2a07a15e4047f2db8cb144cce62dad0b816b5b9",
@@ -2150,7 +2457,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: no route from the exterior through doors that could comply\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "9b90c116baf2704e76896da3d17148c3a0dd428730baff7b9975a9e8e1902f04",
@@ -2212,7 +2521,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "d5c84b014c4d896c7d88980c87c4e69858ff434703a70a51ab929c048c6cc0b8",
@@ -2327,7 +2638,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "c49ebdf788abe515a42e6d00b91ccf88737f3f67118e80d28edd8ccbf3ec177d",
@@ -2352,7 +2665,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "ddb128fae833466b9ce113a05a901df7eec9b57106d86b9ee111854ac227d813",
@@ -2377,7 +2692,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "1ce7edfa1c4cfb0695e0f943e91e8cdf7fe197222196011d9187c92dad74c5d4",
@@ -2402,7 +2719,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "31c2e233498f93e49851ec9e26f48f71fb2abc79bef265b00036441f3ee3f26b",
@@ -2444,7 +2763,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "058b65b0c9720fe1c09f937f4f94435e860efd36502dcbae02d917462288a28a",
@@ -2468,7 +2789,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "99ed913e8ed2524935db51eb408b9b59f1352ccae326b29cdcaa3b23d88a685c",
@@ -2498,7 +2821,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "2656243683d6e6e49543f105e5cdef4b54719618889a3ad609db623b0542a84d",
@@ -2521,7 +2846,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "148523ec4151c45537080de07cfd138f20e63bf023d7c9bac02b0f072e981b67",
@@ -2558,7 +2885,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "5e5d9154992e7a32ee5a99c7881305e7ae8f44bda8a2eba77a461125e1cad8aa",
@@ -2583,7 +2912,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "fa88327d8ebb05271706a2632be1b56ce1c6ac5ef1b9a1a713bfbc33bcfbc872",
@@ -2629,7 +2964,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "95c97c58280578b146d0706658960c66e1c14daaee1400f41c2a48fce63dc043",
@@ -2663,7 +3004,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "ed0232e652e14c629357018a90864a321518b5484a6106bbf6a32f9e194b10d0",
@@ -2712,7 +3059,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9c6196be5af88865135c7b2be5a989b4a130e45d4cf43ae5e7274906078b338f",
@@ -2737,7 +3090,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9145524c1a0f9e5766784baaf113e276d55cbab16c39346933093ffc4ee76201",
@@ -2831,7 +3190,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; opening deeper than [number] in: larger minimum applies\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "87e08daf158cdc9239fae015d75a5fd4d38b5138542bf8f4eeca9832491d6d02",
@@ -2865,7 +3230,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9928a5337b57ac18c376edf1a350ff81cd4559a06bd4ef39082d3399120e8c73",
@@ -2923,7 +3294,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; opening deeper than [number] in: larger minimum applies; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "c1e2269f3025f3cfed552348386242fd3393fbaa50e17be014b8f71e5099c9c2",
@@ -2990,7 +3367,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'swing'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "b43b929f9464ea9471d876bd220004b8e4f224e1d1e6734510131b5870af908e",
@@ -3036,7 +3419,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'double_swing'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "5beb78b06ab8579c46b5c22b685aac85ca3c3f82a73645f62de1ffc26751596b",
@@ -3082,7 +3471,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'sliding'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "7b3ebbb4dc1805cabdedf2a877ada815b1e438905a2405dfa6da4d5a71eabb11",
@@ -3124,7 +3519,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'swing'\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "33206dd070aba1d837192879077101b6827325098c797e4d4e11ebe6ef2013dd",
@@ -3203,7 +3604,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: front approach assumed; short on pull-side depth [number] mm, pull-side latch clearance [number] mm\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "a9aded64ce6264e51603795dfc148930d214cebd85ec815eeb512dfe08bed510",
@@ -3234,7 +3641,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: front approach assumed; short on pull-side depth [number] mm, pull-side latch clearance [number] mm\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, other-approach",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "182dfabb7bb1107603ac4af8d426c08a4ca33c8365f79ccafb88a1124428a694",
@@ -3354,7 +3767,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: hinge side or swing direction not known\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "71bc59195409f02a8547ff25d8b0ed44ab9d32f957c217bf349aa7424f24afd4",
@@ -3400,7 +3819,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: check can only prove fail only; front approach assumed; clear of walls and modelled fixtures\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, other-approach",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "8060927e1b767b3399aff28dcf3c22dff4c0532233c39cd36725d5da35465616",
@@ -3491,7 +3916,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: check can only prove fail only; front approach assumed; clear of walls and modelled fixtures\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "8a5c619fb3ec2f80bd118aec39f9d73735e1d0d3e4ea985a90a9d0f6343be921",
@@ -3559,7 +3990,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: largest circle [number] mm; T-shape fail; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "c6d57764580512e53bf52d83fd1af89cec8f23b3abdcefe7b22726c7da29413a",
@@ -3641,7 +4089,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; largest circle [number] mm; T-shape pass; fits as a circle; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "6b5cafa230a1e09fef0c9cfb7304e86f4ce271c1756de6f250e7924567f142a8",
@@ -3709,7 +4174,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; largest circle [number] mm; T-shape borderline; fits as a circle; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "c8967c6a66a928cdc56a4331c20e09cbf6154f65cb25c2371a0d8a7c593dc7c4",
@@ -3782,12 +4264,136 @@
               "exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them. Source text: Except as provided in 403.5.2 and 403.5.3"
             ]
           },
+          "rejections": [],
+          "finding": "check: Clear width of walking surfaces\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: event-exact transverse width profile; narrow run [number] mm\nexceptions the check did not evaluate: turns-and-passing",
+          "other_sources": {}
+        },
+        {
+          "prompt_hash": "d4ec37fa6617753c051c624593087379952f984647715ded3b8bef537a4be38a",
+          "rule_id": "ada2010.walking-surface-clear-width",
+          "verdict": "unknown",
+          "plans": [
+            "wide",
+            "variant-corridor-1525-none-swing-wall200",
+            "variant-corridor-1525-none-swing-wall650",
+            "variant-corridor-1525-none-double_swing-wall200",
+            "variant-corridor-1525-none-double_swing-wall650",
+            "variant-corridor-1525-none-sliding-wall200",
+            "variant-corridor-1525-none-sliding-wall650",
+            "variant-corridor-1525-none-swing-wall200-noswing",
+            "variant-corridor-1525-none-swing-wall650-noswing",
+            "variant-corridor-1525-none-double_swing-wall200-noswing",
+            "variant-corridor-1525-none-double_swing-wall650-noswing",
+            "variant-corridor-1525-none-sliding-wall200-noswing",
+            "variant-corridor-1525-none-sliding-wall650-noswing",
+            "variant-corridor-1525-narrow-swing-wall200",
+            "variant-corridor-1525-narrow-swing-wall650",
+            "variant-corridor-1525-narrow-double_swing-wall200",
+            "variant-corridor-1525-narrow-double_swing-wall650",
+            "variant-corridor-1525-narrow-sliding-wall200",
+            "variant-corridor-1525-narrow-sliding-wall650",
+            "variant-corridor-1525-narrow-swing-wall200-noswing",
+            "variant-corridor-1525-narrow-swing-wall650-noswing",
+            "variant-corridor-1525-narrow-double_swing-wall200-noswing",
+            "variant-corridor-1525-narrow-double_swing-wall650-noswing",
+            "variant-corridor-1525-narrow-sliding-wall200-noswing",
+            "variant-corridor-1525-narrow-sliding-wall650-noswing",
+            "variant-corridor-1525-close-swing-wall200",
+            "variant-corridor-1525-close-swing-wall650",
+            "variant-corridor-1525-close-double_swing-wall200",
+            "variant-corridor-1525-close-double_swing-wall650",
+            "variant-corridor-1525-close-sliding-wall200",
+            "variant-corridor-1525-close-sliding-wall650",
+            "variant-corridor-1525-close-swing-wall200-noswing",
+            "variant-corridor-1525-close-swing-wall650-noswing",
+            "variant-corridor-1525-close-double_swing-wall200-noswing",
+            "variant-corridor-1525-close-double_swing-wall650-noswing",
+            "variant-corridor-1525-close-sliding-wall200-noswing",
+            "variant-corridor-1525-close-sliding-wall650-noswing",
+            "variant-corridor-1525-wide-swing-wall200",
+            "variant-corridor-1525-wide-swing-wall650",
+            "variant-corridor-1525-wide-double_swing-wall200",
+            "variant-corridor-1525-wide-double_swing-wall650",
+            "variant-corridor-1525-wide-sliding-wall200",
+            "variant-corridor-1525-wide-sliding-wall650",
+            "variant-corridor-1525-wide-swing-wall200-noswing",
+            "variant-corridor-1525-wide-swing-wall650-noswing",
+            "variant-corridor-1525-wide-double_swing-wall200-noswing",
+            "variant-corridor-1525-wide-double_swing-wall650-noswing",
+            "variant-corridor-1525-wide-sliding-wall200-noswing",
+            "variant-corridor-1525-wide-sliding-wall650-noswing",
+            "variant-corridor-2000-none-swing-wall200",
+            "variant-corridor-2000-none-swing-wall650",
+            "variant-corridor-2000-none-double_swing-wall200",
+            "variant-corridor-2000-none-double_swing-wall650",
+            "variant-corridor-2000-none-sliding-wall200",
+            "variant-corridor-2000-none-sliding-wall650",
+            "variant-corridor-2000-none-swing-wall200-noswing",
+            "variant-corridor-2000-none-swing-wall650-noswing",
+            "variant-corridor-2000-none-double_swing-wall200-noswing",
+            "variant-corridor-2000-none-double_swing-wall650-noswing",
+            "variant-corridor-2000-none-sliding-wall200-noswing",
+            "variant-corridor-2000-none-sliding-wall650-noswing",
+            "variant-corridor-2000-narrow-swing-wall200",
+            "variant-corridor-2000-narrow-swing-wall650",
+            "variant-corridor-2000-narrow-double_swing-wall200",
+            "variant-corridor-2000-narrow-double_swing-wall650",
+            "variant-corridor-2000-narrow-sliding-wall200",
+            "variant-corridor-2000-narrow-sliding-wall650",
+            "variant-corridor-2000-narrow-swing-wall200-noswing",
+            "variant-corridor-2000-narrow-swing-wall650-noswing",
+            "variant-corridor-2000-narrow-double_swing-wall200-noswing",
+            "variant-corridor-2000-narrow-double_swing-wall650-noswing",
+            "variant-corridor-2000-narrow-sliding-wall200-noswing",
+            "variant-corridor-2000-narrow-sliding-wall650-noswing",
+            "variant-corridor-2000-close-swing-wall200",
+            "variant-corridor-2000-close-swing-wall650",
+            "variant-corridor-2000-close-double_swing-wall200",
+            "variant-corridor-2000-close-double_swing-wall650",
+            "variant-corridor-2000-close-sliding-wall200",
+            "variant-corridor-2000-close-sliding-wall650",
+            "variant-corridor-2000-close-swing-wall200-noswing",
+            "variant-corridor-2000-close-swing-wall650-noswing",
+            "variant-corridor-2000-close-double_swing-wall200-noswing",
+            "variant-corridor-2000-close-double_swing-wall650-noswing",
+            "variant-corridor-2000-close-sliding-wall200-noswing",
+            "variant-corridor-2000-close-sliding-wall650-noswing",
+            "variant-corridor-2000-wide-swing-wall200",
+            "variant-corridor-2000-wide-swing-wall650",
+            "variant-corridor-2000-wide-double_swing-wall200",
+            "variant-corridor-2000-wide-double_swing-wall650",
+            "variant-corridor-2000-wide-sliding-wall200",
+            "variant-corridor-2000-wide-sliding-wall650",
+            "variant-corridor-2000-wide-swing-wall200-noswing",
+            "variant-corridor-2000-wide-swing-wall650-noswing",
+            "variant-corridor-2000-wide-double_swing-wall200-noswing",
+            "variant-corridor-2000-wide-double_swing-wall650-noswing",
+            "variant-corridor-2000-wide-sliding-wall200-noswing",
+            "variant-corridor-2000-wide-sliding-wall650-noswing"
+          ],
+          "findings": 97,
+          "finding": "check: Clear width of walking surfaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; event-exact transverse width profile; \nexceptions the check did not evaluate: turns-and-passing",
+          "template": "The clear width of walking surfaces in {element} was checked against {section}, but the result is unknown because the check can only prove a failure and found none, and it did not evaluate the turns-and-passing exceptions. To settle the result, review {detail} and confirm the width against {required}.",
+          "cited": [
+            "403.5.1"
+          ],
+          "text": "The clear width of walking surfaces in C was checked against \u00a7403.5.1, but the result is unknown because the check can only prove a failure and found none, and it did not evaluate the turns-and-passing exceptions. To settle the result, review \u201ccheck can only prove fail only; event-exact transverse width profile; \u201d and confirm the width against 36 in (914.4 mm).",
+          "sources": {
+            "403.5.1": [
+              "paraphrase: A walking surface on an accessible route needs a minimum clear width, with a short narrower stretch allowed.",
+              "requirement: the clear width of walking surfaces shall be 36 inches (915 mm) minimum.",
+              "exception: The width may drop to a smaller value for a short length, if the narrow stretches are far enough apart. Source text: The clear width shall be permitted to be reduced to 32 inches (815 mm) minimum for a length of 24 inches (610 mm) maximum provided that reduced width segments are separated by segments that are 48 inches (1220 mm) long minimum and 36 inches (915 mm) wide minimum.",
+              "exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them. Source text: Except as provided in 403.5.2 and 403.5.3"
+            ]
+          },
+          "other_sources": {},
           "rejections": []
         }
-      ]
+      ],
+      "retired": []
     },
     {
-      "calls": 34,
+      "calls": 35,
       "service_errors": [],
       "prompts": [
         {
@@ -3813,7 +4419,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: borderline (meaning: this result has no measurement of its own; it depends on other elements, and at least one of them is borderline, so a person has to measure or confirm that element)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "5087cdc2ca368d7d874e0fe5124cd73cc9b7c0de88d6517832522f8161e50ec1",
@@ -3871,7 +4479,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: borderline (meaning: this result has no measurement of its own; it depends on other elements, and at least one of them is borderline, so a person has to measure or confirm that element)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "8a1ff85fbd24046052ffceb9a2a07a15e4047f2db8cb144cce62dad0b816b5b9",
@@ -4040,7 +4650,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: no route from the exterior through doors that could comply\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "9b90c116baf2704e76896da3d17148c3a0dd428730baff7b9975a9e8e1902f04",
@@ -4102,7 +4714,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "d5c84b014c4d896c7d88980c87c4e69858ff434703a70a51ab929c048c6cc0b8",
@@ -4217,7 +4831,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "c49ebdf788abe515a42e6d00b91ccf88737f3f67118e80d28edd8ccbf3ec177d",
@@ -4242,7 +4858,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "ddb128fae833466b9ce113a05a901df7eec9b57106d86b9ee111854ac227d813",
@@ -4267,7 +4885,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "1ce7edfa1c4cfb0695e0f943e91e8cdf7fe197222196011d9187c92dad74c5d4",
@@ -4292,7 +4912,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; route from the exterior through [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "31c2e233498f93e49851ec9e26f48f71fb2abc79bef265b00036441f3ee3f26b",
@@ -4334,7 +4956,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "058b65b0c9720fe1c09f937f4f94435e860efd36502dcbae02d917462288a28a",
@@ -4358,7 +4982,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "99ed913e8ed2524935db51eb408b9b59f1352ccae326b29cdcaa3b23d88a685c",
@@ -4388,7 +5014,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "2656243683d6e6e49543f105e5cdef4b54719618889a3ad609db623b0542a84d",
@@ -4411,7 +5039,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element], [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "148523ec4151c45537080de07cfd138f20e63bf023d7c9bac02b0f072e981b67",
@@ -4448,7 +5078,9 @@
               "exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds are not visible on a floor plan."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Accessible route to spaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: route from the exterior through [element], [element], [element]\nexceptions the check did not evaluate: level-changes, listed-exceptions",
+          "other_sources": {}
         },
         {
           "prompt_hash": "5e5d9154992e7a32ee5a99c7881305e7ae8f44bda8a2eba77a461125e1cad8aa",
@@ -4473,7 +5105,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "fa88327d8ebb05271706a2632be1b56ce1c6ac5ef1b9a1a713bfbc33bcfbc872",
@@ -4519,7 +5157,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "95c97c58280578b146d0706658960c66e1c14daaee1400f41c2a48fce63dc043",
@@ -4553,7 +5197,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: borderline (meaning: the measurement is so close to the requirement that its uncertainty covers both outcomes, so a person has to measure or confirm it)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "ed0232e652e14c629357018a90864a321518b5484a6106bbf6a32f9e194b10d0",
@@ -4602,7 +5252,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9c6196be5af88865135c7b2be5a989b4a130e45d4cf43ae5e7274906078b338f",
@@ -4627,7 +5283,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9145524c1a0f9e5766784baaf113e276d55cbab16c39346933093ffc4ee76201",
@@ -4721,7 +5383,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; opening deeper than [number] in: larger minimum applies\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "87e08daf158cdc9239fae015d75a5fd4d38b5138542bf8f4eeca9832491d6d02",
@@ -4755,7 +5423,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "9928a5337b57ac18c376edf1a350ff81cd4559a06bd4ef39082d3399120e8c73",
@@ -4813,7 +5487,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: clear width as modelled; opening deeper than [number] in: larger minimum applies; double-leaf door: one active leaf is judged\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "c1e2269f3025f3cfed552348386242fd3393fbaa50e17be014b8f71e5099c9c2",
@@ -4880,7 +5560,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'swing'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "b43b929f9464ea9471d876bd220004b8e4f224e1d1e6734510131b5870af908e",
@@ -4926,7 +5612,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'double_swing'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "5beb78b06ab8579c46b5c22b685aac85ca3c3f82a73645f62de1ffc26751596b",
@@ -4972,7 +5664,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'sliding'\nexceptions the check did not evaluate: alteration-latch-stop, not-a-public-entrance, other-entrance-types",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "7b3ebbb4dc1805cabdedf2a877ada815b1e438905a2405dfa6da4d5a71eabb11",
@@ -5014,7 +5712,13 @@
               "exception: In alterations, the latch-side stop may project a small amount into the required clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the required clear width shall be permitted for the latch side stop."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Door clear width\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: clear width not measured and no deduction configured for 'swing'\nexceptions the check did not evaluate: alteration-latch-stop",
+          "other_sources": {
+            "404.2.2": [
+              "exception: For a doorway with two leaves, one active leaf must comply; the pair is not measured together. Source text: At least one of the active leaves of doorways with two leaves shall comply with 404.2.3 and 404.2.4."
+            ]
+          }
         },
         {
           "prompt_hash": "33206dd070aba1d837192879077101b6827325098c797e4d4e11ebe6ef2013dd",
@@ -5093,7 +5797,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: front approach assumed; short on pull-side depth [number] mm, pull-side latch clearance [number] mm\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "a9aded64ce6264e51603795dfc148930d214cebd85ec815eeb512dfe08bed510",
@@ -5124,7 +5834,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one door, written as {element}\nnote from the check: front approach assumed; short on pull-side depth [number] mm, pull-side latch clearance [number] mm\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, other-approach",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "182dfabb7bb1107603ac4af8d426c08a4ca33c8365f79ccafb88a1124428a694",
@@ -5244,7 +5960,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: hinge side or swing direction not known\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "71bc59195409f02a8547ff25d8b0ed44ab9d32f957c217bf349aa7424f24afd4",
@@ -5290,7 +6012,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: check can only prove fail only; front approach assumed; clear of walls and modelled fixtures\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, other-approach",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "8060927e1b767b3399aff28dcf3c22dff4c0532233c39cd36725d5da35465616",
@@ -5381,7 +6109,13 @@
               "exception: The table has different clearances for approach from the hinge side or the latch side. The tool assumes a front approach, so a door that fails here may comply for a side approach."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Maneuvering clearance at swinging doors (front approach)\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one door, written as {element}\nnote from the check: check can only prove fail only; front approach assumed; clear of walls and modelled fixtures\nexceptions the check did not evaluate: closer-and-latch, hospital-patient-room, not-a-public-entrance, other-approach, other-entrance-types",
+          "other_sources": {
+            "404.2.4": [
+              "exception: Entry doors to hospital patient rooms do not need the clearance beyond the latch side. Source text: Entry doors to hospital patient rooms shall not be required to provide the clearance beyond the latch side of the door."
+            ]
+          }
         },
         {
           "prompt_hash": "8a5c619fb3ec2f80bd118aec39f9d73735e1d0d3e4ea985a90a9d0f6343be921",
@@ -5449,7 +6183,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: largest circle [number] mm; T-shape fail; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "c6d57764580512e53bf52d83fd1af89cec8f23b3abdcefe7b22726c7da29413a",
@@ -5531,7 +6282,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; largest circle [number] mm; T-shape pass; fits as a circle; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "6b5cafa230a1e09fef0c9cfb7304e86f4ce271c1756de6f250e7924567f142a8",
@@ -5599,7 +6367,24 @@
               "requirement: Turning space complying with 304 shall be provided within the room."
             ]
           },
-          "rejections": []
+          "rejections": [],
+          "finding": "check: Turning space in toilet and bathing rooms\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; largest circle [number] mm; T-shape borderline; fits as a circle; no fixtures modelled\nexceptions the check did not evaluate: knee-and-toe-clearance, scoping-exceptions",
+          "other_sources": {
+            "304.3.1": [
+              "requirement: The turning space shall be a space of 60 inches (1525 mm) diameter minimum.",
+              "exception: The turning space may extend under fixtures that provide knee and toe clearance. The tool does not model fixtures in section, so it cannot credit this. Source text: The space shall be permitted to include knee and toe clearance complying with 306."
+            ],
+            "304.3.2": [
+              "requirement: The turning space shall be a T-shaped space within a 60 inch (1525 mm) square minimum with arms and base 36 inches (915 mm) wide minimum.",
+              "requirement: Each arm of the T shall be clear of obstructions 12 inches (305 mm) minimum in each direction and the base shall be clear of obstructions 24 inches (610 mm) minimum."
+            ],
+            "304.4": [
+              "exception: Doors may swing into the turning space, so door swings are not subtracted from the room. Source text: Doors shall be permitted to swing into turning spaces."
+            ],
+            "213.2": [
+              "exception: Section 213.2 exempts or reduces the requirement for some toilet rooms: certain alterations, qualified historic buildings, and clusters of single-user rooms. Source text: Where toilet rooms are provided, each toilet room shall comply with 603."
+            ]
+          }
         },
         {
           "prompt_hash": "c8967c6a66a928cdc56a4331c20e09cbf6154f65cb25c2371a0d8a7c593dc7c4",
@@ -5672,9 +6457,133 @@
               "exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them. Source text: Except as provided in 403.5.2 and 403.5.3"
             ]
           },
+          "rejections": [],
+          "finding": "check: Clear width of walking surfaces\nverdict: fail (meaning: the result misses the requirement by more than the measurement uncertainty)\nsubject: one room, written as {element}\nnote from the check: event-exact transverse width profile; narrow run [number] mm\nexceptions the check did not evaluate: turns-and-passing",
+          "other_sources": {}
+        },
+        {
+          "prompt_hash": "d4ec37fa6617753c051c624593087379952f984647715ded3b8bef537a4be38a",
+          "rule_id": "ada2010.walking-surface-clear-width",
+          "verdict": "unknown",
+          "plans": [
+            "wide",
+            "variant-corridor-1525-none-swing-wall200",
+            "variant-corridor-1525-none-swing-wall650",
+            "variant-corridor-1525-none-double_swing-wall200",
+            "variant-corridor-1525-none-double_swing-wall650",
+            "variant-corridor-1525-none-sliding-wall200",
+            "variant-corridor-1525-none-sliding-wall650",
+            "variant-corridor-1525-none-swing-wall200-noswing",
+            "variant-corridor-1525-none-swing-wall650-noswing",
+            "variant-corridor-1525-none-double_swing-wall200-noswing",
+            "variant-corridor-1525-none-double_swing-wall650-noswing",
+            "variant-corridor-1525-none-sliding-wall200-noswing",
+            "variant-corridor-1525-none-sliding-wall650-noswing",
+            "variant-corridor-1525-narrow-swing-wall200",
+            "variant-corridor-1525-narrow-swing-wall650",
+            "variant-corridor-1525-narrow-double_swing-wall200",
+            "variant-corridor-1525-narrow-double_swing-wall650",
+            "variant-corridor-1525-narrow-sliding-wall200",
+            "variant-corridor-1525-narrow-sliding-wall650",
+            "variant-corridor-1525-narrow-swing-wall200-noswing",
+            "variant-corridor-1525-narrow-swing-wall650-noswing",
+            "variant-corridor-1525-narrow-double_swing-wall200-noswing",
+            "variant-corridor-1525-narrow-double_swing-wall650-noswing",
+            "variant-corridor-1525-narrow-sliding-wall200-noswing",
+            "variant-corridor-1525-narrow-sliding-wall650-noswing",
+            "variant-corridor-1525-close-swing-wall200",
+            "variant-corridor-1525-close-swing-wall650",
+            "variant-corridor-1525-close-double_swing-wall200",
+            "variant-corridor-1525-close-double_swing-wall650",
+            "variant-corridor-1525-close-sliding-wall200",
+            "variant-corridor-1525-close-sliding-wall650",
+            "variant-corridor-1525-close-swing-wall200-noswing",
+            "variant-corridor-1525-close-swing-wall650-noswing",
+            "variant-corridor-1525-close-double_swing-wall200-noswing",
+            "variant-corridor-1525-close-double_swing-wall650-noswing",
+            "variant-corridor-1525-close-sliding-wall200-noswing",
+            "variant-corridor-1525-close-sliding-wall650-noswing",
+            "variant-corridor-1525-wide-swing-wall200",
+            "variant-corridor-1525-wide-swing-wall650",
+            "variant-corridor-1525-wide-double_swing-wall200",
+            "variant-corridor-1525-wide-double_swing-wall650",
+            "variant-corridor-1525-wide-sliding-wall200",
+            "variant-corridor-1525-wide-sliding-wall650",
+            "variant-corridor-1525-wide-swing-wall200-noswing",
+            "variant-corridor-1525-wide-swing-wall650-noswing",
+            "variant-corridor-1525-wide-double_swing-wall200-noswing",
+            "variant-corridor-1525-wide-double_swing-wall650-noswing",
+            "variant-corridor-1525-wide-sliding-wall200-noswing",
+            "variant-corridor-1525-wide-sliding-wall650-noswing",
+            "variant-corridor-2000-none-swing-wall200",
+            "variant-corridor-2000-none-swing-wall650",
+            "variant-corridor-2000-none-double_swing-wall200",
+            "variant-corridor-2000-none-double_swing-wall650",
+            "variant-corridor-2000-none-sliding-wall200",
+            "variant-corridor-2000-none-sliding-wall650",
+            "variant-corridor-2000-none-swing-wall200-noswing",
+            "variant-corridor-2000-none-swing-wall650-noswing",
+            "variant-corridor-2000-none-double_swing-wall200-noswing",
+            "variant-corridor-2000-none-double_swing-wall650-noswing",
+            "variant-corridor-2000-none-sliding-wall200-noswing",
+            "variant-corridor-2000-none-sliding-wall650-noswing",
+            "variant-corridor-2000-narrow-swing-wall200",
+            "variant-corridor-2000-narrow-swing-wall650",
+            "variant-corridor-2000-narrow-double_swing-wall200",
+            "variant-corridor-2000-narrow-double_swing-wall650",
+            "variant-corridor-2000-narrow-sliding-wall200",
+            "variant-corridor-2000-narrow-sliding-wall650",
+            "variant-corridor-2000-narrow-swing-wall200-noswing",
+            "variant-corridor-2000-narrow-swing-wall650-noswing",
+            "variant-corridor-2000-narrow-double_swing-wall200-noswing",
+            "variant-corridor-2000-narrow-double_swing-wall650-noswing",
+            "variant-corridor-2000-narrow-sliding-wall200-noswing",
+            "variant-corridor-2000-narrow-sliding-wall650-noswing",
+            "variant-corridor-2000-close-swing-wall200",
+            "variant-corridor-2000-close-swing-wall650",
+            "variant-corridor-2000-close-double_swing-wall200",
+            "variant-corridor-2000-close-double_swing-wall650",
+            "variant-corridor-2000-close-sliding-wall200",
+            "variant-corridor-2000-close-sliding-wall650",
+            "variant-corridor-2000-close-swing-wall200-noswing",
+            "variant-corridor-2000-close-swing-wall650-noswing",
+            "variant-corridor-2000-close-double_swing-wall200-noswing",
+            "variant-corridor-2000-close-double_swing-wall650-noswing",
+            "variant-corridor-2000-close-sliding-wall200-noswing",
+            "variant-corridor-2000-close-sliding-wall650-noswing",
+            "variant-corridor-2000-wide-swing-wall200",
+            "variant-corridor-2000-wide-swing-wall650",
+            "variant-corridor-2000-wide-double_swing-wall200",
+            "variant-corridor-2000-wide-double_swing-wall650",
+            "variant-corridor-2000-wide-sliding-wall200",
+            "variant-corridor-2000-wide-sliding-wall650",
+            "variant-corridor-2000-wide-swing-wall200-noswing",
+            "variant-corridor-2000-wide-swing-wall650-noswing",
+            "variant-corridor-2000-wide-double_swing-wall200-noswing",
+            "variant-corridor-2000-wide-double_swing-wall650-noswing",
+            "variant-corridor-2000-wide-sliding-wall200-noswing",
+            "variant-corridor-2000-wide-sliding-wall650-noswing"
+          ],
+          "findings": 97,
+          "finding": "check: Clear width of walking surfaces\nverdict: unknown (meaning: the check could not settle the result: an input is missing, or this check can only prove a failure and found none, which is not proof of compliance)\nsubject: one room, written as {element}\nnote from the check: check can only prove fail only; event-exact transverse width profile; \nexceptions the check did not evaluate: turns-and-passing",
+          "template": "The clear width of {element} was checked against {section}, but the result is unknown because {detail}. You can review the turns-and-passing exceptions the check did not evaluate, or supply the missing input so the width can be compared with {required}.",
+          "cited": [
+            "403.5.1"
+          ],
+          "text": "The clear width of C was checked against \u00a7403.5.1, but the result is unknown because \u201ccheck can only prove fail only; event-exact transverse width profile; \u201d. You can review the turns-and-passing exceptions the check did not evaluate, or supply the missing input so the width can be compared with 36 in (914.4 mm).",
+          "sources": {
+            "403.5.1": [
+              "paraphrase: A walking surface on an accessible route needs a minimum clear width, with a short narrower stretch allowed.",
+              "requirement: the clear width of walking surfaces shall be 36 inches (915 mm) minimum.",
+              "exception: The width may drop to a smaller value for a short length, if the narrow stretches are far enough apart. Source text: The clear width shall be permitted to be reduced to 32 inches (815 mm) minimum for a length of 24 inches (610 mm) maximum provided that reduced width segments are separated by segments that are 48 inches (1220 mm) long minimum and 36 inches (915 mm) wide minimum.",
+              "exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them. Source text: Except as provided in 403.5.2 and 403.5.3"
+            ]
+          },
+          "other_sources": {},
           "rejections": []
         }
-      ]
+      ],
+      "retired": []
     }
   ],
   "adversarial": [
@@ -5705,6 +6614,14 @@
       "prompts_identical": true,
       "fragments_in_prompts": [],
       "findings_explained": 4
+    }
+  ],
+  "extensions": [
+    {
+      "at": "2026-12-10T20:38:35.096983+00:00",
+      "added_prompts": [
+        "d4ec37fa6617753c051c624593087379952f984647715ded3b8bef537a4be38a"
+      ]
     }
   ]
 }

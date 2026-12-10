@@ -1,4 +1,4 @@
-.PHONY: setup test lint format train-seg ingest-code validate-rules budget baselines eval eval-explain eval-explain-report api up web demo
+.PHONY: setup test lint format train-seg ingest-code validate-rules budget baselines eval eval-explain eval-explain-extend eval-explain-report api up web demo
 
 # Targets that belong to a later milestone fail loudly instead of doing nothing.
 define NOT_YET
@@ -50,6 +50,10 @@ eval:
 # keeping every label already given, and eval/reports/explanation-eval.md.
 eval-explain:
 	uv run python -m plancheck.evaluation.explain_eval run --runs 3
+
+# After a rule or plan change: measures only the prompts the saved runs lack (calls the model).
+eval-explain-extend:
+	uv run python -m plancheck.evaluation.explain_eval extend
 
 # Recomputes the explanation report from the saved runs and the labels. No model call.
 eval-explain-report:

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import threading
 from pathlib import Path
+from typing import Any
 
 import pytest
 import yaml
@@ -11,6 +12,7 @@ import yaml
 from plancheck.evaluation import explain_eval
 from plancheck.evaluation.explain_eval import (
     check_adversarial,
+    extend,
     measure_once,
     render_markdown,
     summarise,
@@ -161,4 +163,88 @@ def test_the_report_gives_counts_rates_and_intervals(
     labels["items"][0]["label"] = "supported"
     labelled = summarise(measured, labels)["citation_support"]
     assert labelled["supported"] == labelled["labelled"] == 1
-    assert "1 of 1 labelled explanations supported" in render_markdown(summarise(measured, labels))
+    assert labelled["prompts_supported"] == labelled["prompts_labelled"] == 1
+    text = render_markdown(summarise(measured, labels))
+    assert "**1 of 1 prompts** had every explanation supported" in text
+    assert "Not yet labelled:" in text
+
+
+def test_a_prompt_counts_as_supported_only_if_every_run_is(
+    tmp_path: Path, artifacts: dict[str, explain_eval.CheckRunArtifact]
+) -> None:
+    run = measure_once(artifacts, Scripted())
+    second = measure_once(artifacts, Scripted())
+    second["prompts"][0]["template"] = "Another {element} wording under {section}."
+    measured = {
+        "created_at": "2026-12-10T00:00:00+00:00",
+        "service": "Fake service",
+        "model_id": "fake/model-1",
+        "max_attempts": 2,
+        "plans": len(artifacts),
+        "findings_explained": 7,
+        "runs": [run, second],
+        "adversarial": [],
+    }
+    labels = update_labels(measured, tmp_path / "labels.yaml")
+    for item in labels["items"]:
+        item["label"] = "supported"
+    # The second run's other wording for the first prompt is unsupported.
+    extra = next(i for i in labels["items"] if i["run"] == 2)
+    extra["label"] = "unsupported"
+    cs = summarise(measured, labels)["citation_support"]
+    prompts = len(run["prompts"])
+    assert cs["prompts_labelled"] == prompts
+    assert cs["prompts_supported"] == prompts - 1
+    assert cs["prompts_mixed"] == 1
+    assert cs["labelled"] == prompts + 1
+    assert cs["supported"] == prompts
+
+
+def test_labels_show_what_the_model_was_given(
+    tmp_path: Path, artifacts: dict[str, explain_eval.CheckRunArtifact]
+) -> None:
+    measured = {"model_id": "fake/model-1", "runs": [measure_once(artifacts, Scripted())]}
+    items = update_labels(measured, tmp_path / "labels.yaml")["items"]
+    for item in items:
+        assert item["finding"].startswith("check: ")
+        assert "verdict: " in item["finding"]
+        assert set(item["sources"]) == set(item["cited"])
+        assert not set(item["other_sources"]) & set(item["cited"])
+    assert "Criterion." in (tmp_path / "labels.yaml").read_text()
+
+
+def test_extend_measures_only_the_prompts_a_run_lacks(
+    tmp_path: Path,
+    artifacts: dict[str, explain_eval.CheckRunArtifact],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    run = measure_once(artifacts, Scripted())
+    dropped = run["prompts"].pop(0)
+    kept = run["prompts"][0]
+    kept["template"] = "A saved {element} wording under {section}."
+    measured: dict[str, Any] = {
+        "created_at": "2026-12-10T00:00:00+00:00",
+        "service": "Fake service",
+        "model_id": "fake/model-1",
+        "max_attempts": 2,
+        "plans": len(artifacts),
+        "findings_explained": 7,
+        "runs": [run],
+        "adversarial": [],
+    }
+    monkeypatch.setattr(explain_eval, "_all_artifacts", lambda folder: (dict(artifacts), []))
+    client = Scripted()
+    added = extend(measured, client, tmp_path)
+    assert added == [dropped["prompt_hash"]]
+    prompts = {p["prompt_hash"]: p for p in measured["runs"][0]["prompts"]}
+    # The saved wording is kept, so its labels still match; only the new prompt was sent.
+    assert prompts[kept["prompt_hash"]]["template"] == kept["template"]
+    assert prompts[dropped["prompt_hash"]]["template"] == GOOD
+    assert client.calls == 1 + (dropped["verdict"] == "fail")
+    assert measured["extensions"][0]["added_prompts"] == added
+    assert measured["plans"] == len(artifacts)
+
+    other = Scripted()
+    other.model_id = "fake/model-2"
+    with pytest.raises(ValueError, match="mix models"):
+        extend(measured, other, tmp_path)
