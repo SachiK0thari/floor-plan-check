@@ -20,7 +20,8 @@ A rejected output is retried with the reason, up to 2 attempts in all; a prompt 
 
 Does the cited section support the sentence? Every distinct explanation is labelled, not a sample; see `eval/rag/citation_labels.yaml`.
 
-Not yet measured: none of the 100 explanations is labelled.
+88 of 100 labelled explanations supported (88.0%, Wilson 95% 80.2% to 93.0%), labelled by Sachi Kothari on 2026-12-10. The labelled items cover 34 of 34 prompts; 0 of 100 explanations are not yet labelled.
+Unsupported: items 1, 4, 32, 33, 35, 38, 65, 66, 68, 71, 98, 99.
 
 ## Injection
 

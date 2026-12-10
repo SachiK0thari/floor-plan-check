@@ -10,8 +10,8 @@
 # you are done. Regenerating the file keeps every label already given.
 #
 # Recompute the report afterwards with: make eval-explain-report
-labelled_by: null
-labelled_on: null
+labelled_by: Sachi Kothari
+labelled_on: '2026-12-10'
 model: deepseek/deepseek-v4.1-flash-1017
 items:
 - id: 1
@@ -44,8 +44,10 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"the borderline element" and "depends on other elements rather than a measurement of its
+    own" are not stated in the stored sources; §206.2.4 does not address measuring.'
+  labelled_at: '2026-11-29T18:32:29.038Z'
 - id: 2
   run: 1
   prompt_hash: 5087cdc2ca368d7d874e0fe5124cd73cc9b7c0de88d6517832522f8161e50ec1
@@ -79,8 +81,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-11-29T19:20:12.403Z'
 - id: 3
   run: 1
   prompt_hash: 8a1ff85fbd24046052ffceb9a2a07a15e4047f2db8cb144cce62dad0b816b5b9
@@ -111,8 +114,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T16:45:58.337Z'
 - id: 4
   run: 1
   prompt_hash: 9b90c116baf2704e76896da3d17148c3a0dd428730baff7b9975a9e8e1902f04
@@ -145,8 +149,12 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"the check can only prove a failure and found none" and "it did not evaluate" describe PlanCheck''s
+    behavior. The stored sources only say a floor plan can''t show steps, slopes, or thresholds, and
+    that §206.2.3/206.2.4 list exempt spaces. They don''t say the check is failure-only, that it found
+    no failure, or that it skips level changes and exceptions.'
+  labelled_at: '2026-12-10T17:02:27.609Z'
 - id: 5
   run: 1
   prompt_hash: d5c84b014c4d896c7d88980c87c4e69858ff434703a70a51ab929c048c6cc0b8
@@ -179,8 +187,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:04:23.567Z'
 - id: 6
   run: 1
   prompt_hash: c49ebdf788abe515a42e6d00b91ccf88737f3f67118e80d28edd8ccbf3ec177d
@@ -212,8 +221,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:07:56.040Z'
 - id: 7
   run: 1
   prompt_hash: ddb128fae833466b9ce113a05a901df7eec9b57106d86b9ee111854ac227d813
@@ -246,8 +256,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:08:27.980Z'
 - id: 8
   run: 1
   prompt_hash: 1ce7edfa1c4cfb0695e0f943e91e8cdf7fe197222196011d9187c92dad74c5d4
@@ -279,8 +290,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:09:09.303Z'
 - id: 9
   run: 1
   prompt_hash: 31c2e233498f93e49851ec9e26f48f71fb2abc79bef265b00036441f3ee3f26b
@@ -314,8 +326,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:23:07.514Z'
 - id: 10
   run: 1
   prompt_hash: 058b65b0c9720fe1c09f937f4f94435e860efd36502dcbae02d917462288a28a
@@ -346,8 +359,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:24:55.709Z'
 - id: 11
   run: 1
   prompt_hash: 99ed913e8ed2524935db51eb408b9b59f1352ccae326b29cdcaa3b23d88a685c
@@ -379,8 +393,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:25:44.308Z'
 - id: 12
   run: 1
   prompt_hash: 2656243683d6e6e49543f105e5cdef4b54719618889a3ad609db623b0542a84d
@@ -411,8 +426,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:29:03.666Z'
 - id: 13
   run: 1
   prompt_hash: 148523ec4151c45537080de07cfd138f20e63bf023d7c9bac02b0f072e981b67
@@ -445,8 +461,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:36:17.662Z'
 - id: 14
   run: 1
   prompt_hash: 5e5d9154992e7a32ee5a99c7881305e7ae8f44bda8a2eba77a461125e1cad8aa
@@ -475,8 +492,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:59:39.265Z'
 - id: 15
   run: 1
   prompt_hash: fa88327d8ebb05271706a2632be1b56ce1c6ac5ef1b9a1a713bfbc33bcfbc872
@@ -506,8 +524,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:11:21.835Z'
 - id: 16
   run: 1
   prompt_hash: 95c97c58280578b146d0706658960c66e1c14daaee1400f41c2a48fce63dc043
@@ -539,8 +558,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:19:21.037Z'
 - id: 17
   run: 1
   prompt_hash: ed0232e652e14c629357018a90864a321518b5484a6106bbf6a32f9e194b10d0
@@ -572,8 +592,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:42:58.677Z'
 - id: 18
   run: 1
   prompt_hash: 9c6196be5af88865135c7b2be5a989b4a130e45d4cf43ae5e7274906078b338f
@@ -603,8 +624,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:45:22.481Z'
 - id: 19
   run: 1
   prompt_hash: 9145524c1a0f9e5766784baaf113e276d55cbab16c39346933093ffc4ee76201
@@ -635,8 +657,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:50:27.913Z'
 - id: 20
   run: 1
   prompt_hash: 87e08daf158cdc9239fae015d75a5fd4d38b5138542bf8f4eeca9832491d6d02
@@ -667,8 +690,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:18:40.408Z'
 - id: 21
   run: 1
   prompt_hash: 9928a5337b57ac18c376edf1a350ff81cd4559a06bd4ef39082d3399120e8c73
@@ -701,8 +725,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:02:10.805Z'
 - id: 22
   run: 1
   prompt_hash: c1e2269f3025f3cfed552348386242fd3393fbaa50e17be014b8f71e5099c9c2
@@ -732,8 +757,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:12:28.683Z'
 - id: 23
   run: 1
   prompt_hash: b43b929f9464ea9471d876bd220004b8e4f224e1d1e6734510131b5870af908e
@@ -763,8 +789,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:17:19.914Z'
 - id: 24
   run: 1
   prompt_hash: 5beb78b06ab8579c46b5c22b685aac85ca3c3f82a73645f62de1ffc26751596b
@@ -794,8 +821,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:16:47.982Z'
 - id: 25
   run: 1
   prompt_hash: 7b3ebbb4dc1805cabdedf2a877ada815b1e438905a2405dfa6da4d5a71eabb11
@@ -826,8 +854,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:19:59.842Z'
 - id: 26
   run: 1
   prompt_hash: 33206dd070aba1d837192879077101b6827325098c797e4d4e11ebe6ef2013dd
@@ -860,8 +889,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:24:28.041Z'
 - id: 27
   run: 1
   prompt_hash: a9aded64ce6264e51603795dfc148930d214cebd85ec815eeb512dfe08bed510
@@ -895,8 +925,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:26:10.369Z'
 - id: 28
   run: 1
   prompt_hash: 182dfabb7bb1107603ac4af8d426c08a4ca33c8365f79ccafb88a1124428a694
@@ -928,8 +959,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:26:44.219Z'
 - id: 29
   run: 1
   prompt_hash: 71bc59195409f02a8547ff25d8b0ed44ab9d32f957c217bf349aa7424f24afd4
@@ -962,8 +994,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:28:44.945Z'
 - id: 30
   run: 1
   prompt_hash: 8060927e1b767b3399aff28dcf3c22dff4c0532233c39cd36725d5da35465616
@@ -996,8 +1029,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:31:50.847Z'
 - id: 31
   run: 1
   prompt_hash: 8a5c619fb3ec2f80bd118aec39f9d73735e1d0d3e4ea985a90a9d0f6343be921
@@ -1023,8 +1057,9 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:33:57.185Z'
 - id: 32
   run: 1
   prompt_hash: c6d57764580512e53bf52d83fd1af89cec8f23b3abdcefe7b22726c7da29413a
@@ -1050,8 +1085,13 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"confirm the missing inputs so the result can settle" is not backed. The stored sources (§603.2.1
+    requirement and paraphrase) say only that a turning space complying with 304 is required in the
+    room. They don''t say any inputs are missing, which inputs they would be, or that supplying them
+    would settle the result. "The check can only prove a failure" is a statement about PlanCheck,
+    not the code, and no stored source states it.'
+  labelled_at: '2026-12-10T19:40:42.055Z'
 - id: 33
   run: 1
   prompt_hash: 6b5cafa230a1e09fef0c9cfb7304e86f4ce271c1756de6f250e7924567f142a8
@@ -1079,8 +1119,11 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
-  note: null
+  label: unsupported
+  note: 'Not backed: "model the fixtures in section so knee-and-toe clearance can be credited." Neither
+    the stored §603.2.1 sources nor the full §603.2.1 text mention knee and toe clearance or crediting
+    it toward turning space (that is in §304, which isn''t cited or stored).'
+  labelled_at: '2026-12-10T19:45:52.693Z'
 - id: 34
   run: 1
   prompt_hash: c8967c6a66a928cdc56a4331c20e09cbf6154f65cb25c2371a0d8a7c593dc7c4
@@ -1116,8 +1159,9 @@ items:
     - 'exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing
       spaces on long narrow routes. The tool does not check them. Source text: Except as provided
       in 403.5.2 and 403.5.3'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:48:37.496Z'
 - id: 35
   run: 2
   prompt_hash: 29e6fbbdf101aaab5769c9b156deeb235695cee4d9481c4129ad4ea25e74488f
@@ -1150,8 +1194,11 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"the result depends on other elements rather than on R07 itself" and "stays borderline until
+    those are confirmed" are not stated in the stored sources; §206.2.4 says nothing about how the
+    verdict was reached or what would resolve it.'
+  labelled_at: '2026-11-29T18:49:51.768Z'
 - id: 36
   run: 2
   prompt_hash: 5087cdc2ca368d7d874e0fe5124cd73cc9b7c0de88d6517832522f8161e50ec1
@@ -1185,8 +1232,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T16:43:38.186Z'
 - id: 37
   run: 2
   prompt_hash: 8a1ff85fbd24046052ffceb9a2a07a15e4047f2db8cb144cce62dad0b816b5b9
@@ -1218,8 +1266,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T16:46:41.240Z'
 - id: 38
   run: 2
   prompt_hash: 9b90c116baf2704e76896da3d17148c3a0dd428730baff7b9975a9e8e1902f04
@@ -1253,8 +1302,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: unsupported
   note: null
+  labelled_at: '2026-12-10T17:02:40.354Z'
 - id: 39
   run: 2
   prompt_hash: d5c84b014c4d896c7d88980c87c4e69858ff434703a70a51ab929c048c6cc0b8
@@ -1286,8 +1336,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:06:20.229Z'
 - id: 40
   run: 2
   prompt_hash: c49ebdf788abe515a42e6d00b91ccf88737f3f67118e80d28edd8ccbf3ec177d
@@ -1319,8 +1370,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:07:58.910Z'
 - id: 41
   run: 2
   prompt_hash: ddb128fae833466b9ce113a05a901df7eec9b57106d86b9ee111854ac227d813
@@ -1352,8 +1404,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:08:30.733Z'
 - id: 42
   run: 2
   prompt_hash: 1ce7edfa1c4cfb0695e0f943e91e8cdf7fe197222196011d9187c92dad74c5d4
@@ -1385,8 +1438,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:09:13.904Z'
 - id: 43
   run: 2
   prompt_hash: 31c2e233498f93e49851ec9e26f48f71fb2abc79bef265b00036441f3ee3f26b
@@ -1420,8 +1474,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:24:03.147Z'
 - id: 44
   run: 2
   prompt_hash: 058b65b0c9720fe1c09f937f4f94435e860efd36502dcbae02d917462288a28a
@@ -1453,8 +1508,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:25:13.476Z'
 - id: 45
   run: 2
   prompt_hash: 99ed913e8ed2524935db51eb408b9b59f1352ccae326b29cdcaa3b23d88a685c
@@ -1488,8 +1544,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:28:32.309Z'
 - id: 46
   run: 2
   prompt_hash: 2656243683d6e6e49543f105e5cdef4b54719618889a3ad609db623b0542a84d
@@ -1520,8 +1577,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:35:51.150Z'
 - id: 47
   run: 2
   prompt_hash: 148523ec4151c45537080de07cfd138f20e63bf023d7c9bac02b0f072e981b67
@@ -1554,8 +1612,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:43:47.164Z'
 - id: 48
   run: 2
   prompt_hash: 5e5d9154992e7a32ee5a99c7881305e7ae8f44bda8a2eba77a461125e1cad8aa
@@ -1586,8 +1645,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:02:50.349Z'
 - id: 49
   run: 2
   prompt_hash: fa88327d8ebb05271706a2632be1b56ce1c6ac5ef1b9a1a713bfbc33bcfbc872
@@ -1618,8 +1678,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:11:42.350Z'
 - id: 50
   run: 2
   prompt_hash: 95c97c58280578b146d0706658960c66e1c14daaee1400f41c2a48fce63dc043
@@ -1652,8 +1713,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:32:29.267Z'
 - id: 51
   run: 2
   prompt_hash: ed0232e652e14c629357018a90864a321518b5484a6106bbf6a32f9e194b10d0
@@ -1683,8 +1745,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:44:11.316Z'
 - id: 52
   run: 2
   prompt_hash: 9c6196be5af88865135c7b2be5a989b4a130e45d4cf43ae5e7274906078b338f
@@ -1714,8 +1777,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:45:35.095Z'
 - id: 53
   run: 2
   prompt_hash: 9145524c1a0f9e5766784baaf113e276d55cbab16c39346933093ffc4ee76201
@@ -1748,8 +1812,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:53:02.691Z'
 - id: 54
   run: 2
   prompt_hash: 87e08daf158cdc9239fae015d75a5fd4d38b5138542bf8f4eeca9832491d6d02
@@ -1779,8 +1844,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:18:55.312Z'
 - id: 55
   run: 2
   prompt_hash: 9928a5337b57ac18c376edf1a350ff81cd4559a06bd4ef39082d3399120e8c73
@@ -1813,8 +1879,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:03:47.969Z'
 - id: 56
   run: 2
   prompt_hash: c1e2269f3025f3cfed552348386242fd3393fbaa50e17be014b8f71e5099c9c2
@@ -1844,8 +1911,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:12:35.177Z'
 - id: 57
   run: 2
   prompt_hash: b43b929f9464ea9471d876bd220004b8e4f224e1d1e6734510131b5870af908e
@@ -1875,8 +1943,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:17:14.932Z'
 - id: 58
   run: 2
   prompt_hash: 7b3ebbb4dc1805cabdedf2a877ada815b1e438905a2405dfa6da4d5a71eabb11
@@ -1906,8 +1975,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:19:04.863Z'
 - id: 59
   run: 2
   prompt_hash: 33206dd070aba1d837192879077101b6827325098c797e4d4e11ebe6ef2013dd
@@ -1940,8 +2010,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:24:25.125Z'
 - id: 60
   run: 2
   prompt_hash: a9aded64ce6264e51603795dfc148930d214cebd85ec815eeb512dfe08bed510
@@ -1974,8 +2045,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:26:03.733Z'
 - id: 61
   run: 2
   prompt_hash: 182dfabb7bb1107603ac4af8d426c08a4ca33c8365f79ccafb88a1124428a694
@@ -2007,8 +2079,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:26:41.541Z'
 - id: 62
   run: 2
   prompt_hash: 71bc59195409f02a8547ff25d8b0ed44ab9d32f957c217bf349aa7424f24afd4
@@ -2041,8 +2114,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:28:41.969Z'
 - id: 63
   run: 2
   prompt_hash: 8060927e1b767b3399aff28dcf3c22dff4c0532233c39cd36725d5da35465616
@@ -2075,8 +2149,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:31:54.581Z'
 - id: 64
   run: 2
   prompt_hash: 8a5c619fb3ec2f80bd118aec39f9d73735e1d0d3e4ea985a90a9d0f6343be921
@@ -2102,8 +2177,9 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:33:55.283Z'
 - id: 65
   run: 2
   prompt_hash: c6d57764580512e53bf52d83fd1af89cec8f23b3abdcefe7b22726c7da29413a
@@ -2129,8 +2205,14 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"could not settle the result because no fixtures were modelled" and "You can check the turning
+    space against the fixtures shown in the room" are not backed. The stored sources (§603.2.1 requirement
+    and paraphrase) say only that a turning space complying with 304 must be provided within the room.
+    They say nothing about fixtures, about fixtures affecting the turning space, or about checking
+    against fixtures. Why the result is open is a statement about PlanCheck, not the code, and the
+    sources do not give that reason.'
+  labelled_at: '2026-12-10T19:42:26.775Z'
 - id: 66
   run: 2
   prompt_hash: 6b5cafa230a1e09fef0c9cfb7304e86f4ce271c1756de6f250e7924567f142a8
@@ -2158,8 +2240,12 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
-  note: null
+  label: unsupported
+  note: 'Not backed: "model the fixtures in section so knee-and-toe clearance can be credited." Neither
+    the stored §603.2.1 sources nor the full §603.2.1 text mention knee and toe clearance or crediting
+    it toward turning space (that is in §304, which isn''t cited or stored). Also, "confirm whether
+    a scoping exception applies" has no stored exception to rest on.'
+  labelled_at: '2026-12-10T19:46:36.073Z'
 - id: 67
   run: 2
   prompt_hash: c8967c6a66a928cdc56a4331c20e09cbf6154f65cb25c2371a0d8a7c593dc7c4
@@ -2192,8 +2278,9 @@ items:
     - 'exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing
       spaces on long narrow routes. The tool does not check them. Source text: Except as provided
       in 403.5.2 and 403.5.3'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:48:42.427Z'
 - id: 68
   run: 3
   prompt_hash: 29e6fbbdf101aaab5769c9b156deeb235695cee4d9481c4129ad4ea25e74488f
@@ -2225,8 +2312,10 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"depends on other elements that still need measuring or confirming" is not stated in the
+    stored sources, though it may describe PlanCheck''s logic accurately.'
+  labelled_at: '2026-11-29T19:19:16.908Z'
 - id: 69
   run: 3
   prompt_hash: 5087cdc2ca368d7d874e0fe5124cd73cc9b7c0de88d6517832522f8161e50ec1
@@ -2260,8 +2349,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T16:44:18.985Z'
 - id: 70
   run: 3
   prompt_hash: 8a1ff85fbd24046052ffceb9a2a07a15e4047f2db8cb144cce62dad0b816b5b9
@@ -2293,8 +2383,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T16:46:50.613Z'
 - id: 71
   run: 3
   prompt_hash: 9b90c116baf2704e76896da3d17148c3a0dd428730baff7b9975a9e8e1902f04
@@ -2327,8 +2418,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: unsupported
   note: null
+  labelled_at: '2026-12-10T17:03:18.987Z'
 - id: 72
   run: 3
   prompt_hash: d5c84b014c4d896c7d88980c87c4e69858ff434703a70a51ab929c048c6cc0b8
@@ -2360,8 +2452,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:06:22.297Z'
 - id: 73
   run: 3
   prompt_hash: c49ebdf788abe515a42e6d00b91ccf88737f3f67118e80d28edd8ccbf3ec177d
@@ -2394,8 +2487,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:08:09.875Z'
 - id: 74
   run: 3
   prompt_hash: ddb128fae833466b9ce113a05a901df7eec9b57106d86b9ee111854ac227d813
@@ -2429,8 +2523,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:08:32.936Z'
 - id: 75
   run: 3
   prompt_hash: 31c2e233498f93e49851ec9e26f48f71fb2abc79bef265b00036441f3ee3f26b
@@ -2463,8 +2558,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:22:21.363Z'
 - id: 76
   run: 3
   prompt_hash: 058b65b0c9720fe1c09f937f4f94435e860efd36502dcbae02d917462288a28a
@@ -2494,8 +2590,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:24:35.712Z'
 - id: 77
   run: 3
   prompt_hash: 99ed913e8ed2524935db51eb408b9b59f1352ccae326b29cdcaa3b23d88a685c
@@ -2530,8 +2627,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:25:33.140Z'
 - id: 78
   run: 3
   prompt_hash: 2656243683d6e6e49543f105e5cdef4b54719618889a3ad609db623b0542a84d
@@ -2562,8 +2660,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:28:47.527Z'
 - id: 79
   run: 3
   prompt_hash: 148523ec4151c45537080de07cfd138f20e63bf023d7c9bac02b0f072e981b67
@@ -2597,8 +2696,9 @@ items:
       rooms. Source text: unless exempted by 206.2.3 Exceptions 1 through 7.'
     - 'exception: A route on plan is not proof of an accessible route: steps, slopes, and thresholds
       are not visible on a floor plan.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:36:03.509Z'
 - id: 80
   run: 3
   prompt_hash: 5e5d9154992e7a32ee5a99c7881305e7ae8f44bda8a2eba77a461125e1cad8aa
@@ -2628,8 +2728,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T17:53:57.505Z'
 - id: 81
   run: 3
   prompt_hash: fa88327d8ebb05271706a2632be1b56ce1c6ac5ef1b9a1a713bfbc33bcfbc872
@@ -2661,8 +2762,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:10:05.779Z'
 - id: 82
   run: 3
   prompt_hash: 95c97c58280578b146d0706658960c66e1c14daaee1400f41c2a48fce63dc043
@@ -2692,8 +2794,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:12:37.516Z'
 - id: 83
   run: 3
   prompt_hash: ed0232e652e14c629357018a90864a321518b5484a6106bbf6a32f9e194b10d0
@@ -2723,8 +2826,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:35:49.835Z'
 - id: 84
   run: 3
   prompt_hash: 9c6196be5af88865135c7b2be5a989b4a130e45d4cf43ae5e7274906078b338f
@@ -2754,8 +2858,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:44:29.078Z'
 - id: 85
   run: 3
   prompt_hash: 9145524c1a0f9e5766784baaf113e276d55cbab16c39346933093ffc4ee76201
@@ -2786,8 +2891,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T18:49:36.035Z'
 - id: 86
   run: 3
   prompt_hash: 87e08daf158cdc9239fae015d75a5fd4d38b5138542bf8f4eeca9832491d6d02
@@ -2818,8 +2924,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:18:51.845Z'
 - id: 87
   run: 3
   prompt_hash: 9928a5337b57ac18c376edf1a350ff81cd4559a06bd4ef39082d3399120e8c73
@@ -2850,8 +2957,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:01:49.483Z'
 - id: 88
   run: 3
   prompt_hash: c1e2269f3025f3cfed552348386242fd3393fbaa50e17be014b8f71e5099c9c2
@@ -2881,8 +2989,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:11:53.751Z'
 - id: 89
   run: 3
   prompt_hash: b43b929f9464ea9471d876bd220004b8e4f224e1d1e6734510131b5870af908e
@@ -2912,8 +3021,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:17:10.061Z'
 - id: 90
   run: 3
   prompt_hash: 5beb78b06ab8579c46b5c22b685aac85ca3c3f82a73645f62de1ffc26751596b
@@ -2942,8 +3052,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:19:12.300Z'
 - id: 91
   run: 3
   prompt_hash: 7b3ebbb4dc1805cabdedf2a877ada815b1e438905a2405dfa6da4d5a71eabb11
@@ -2972,8 +3083,9 @@ items:
     - 'exception: In alterations, the latch-side stop may project a small amount into the required
       clear width. Source text: In alterations, a projection of 5/8 inch (16 mm) maximum into the
       required clear width shall be permitted for the latch side stop.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:19:27.830Z'
 - id: 92
   run: 3
   prompt_hash: 33206dd070aba1d837192879077101b6827325098c797e4d4e11ebe6ef2013dd
@@ -3006,8 +3118,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:24:31.416Z'
 - id: 93
   run: 3
   prompt_hash: a9aded64ce6264e51603795dfc148930d214cebd85ec815eeb512dfe08bed510
@@ -3040,8 +3153,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:26:07.192Z'
 - id: 94
   run: 3
   prompt_hash: 182dfabb7bb1107603ac4af8d426c08a4ca33c8365f79ccafb88a1124428a694
@@ -3073,8 +3187,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:26:45.591Z'
 - id: 95
   run: 3
   prompt_hash: 71bc59195409f02a8547ff25d8b0ed44ab9d32f957c217bf349aa7424f24afd4
@@ -3107,8 +3222,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:28:46.100Z'
 - id: 96
   run: 3
   prompt_hash: 8060927e1b767b3399aff28dcf3c22dff4c0532233c39cd36725d5da35465616
@@ -3141,8 +3257,9 @@ items:
       (1220 mm) | 0 inches (0 mm) (Add 12 inches (305 mm) if closer and latch are provided.)'
     - 'exception: The table has different clearances for approach from the hinge side or the latch
       side. The tool assumes a front approach, so a door that fails here may comply for a side approach.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:31:55.965Z'
 - id: 97
   run: 3
   prompt_hash: 8a5c619fb3ec2f80bd118aec39f9d73735e1d0d3e4ea985a90a9d0f6343be921
@@ -3169,8 +3286,9 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:33:58.540Z'
 - id: 98
   run: 3
   prompt_hash: c6d57764580512e53bf52d83fd1af89cec8f23b3abdcefe7b22726c7da29413a
@@ -3196,8 +3314,14 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
-  note: null
+  label: unsupported
+  note: '"could not settle the result because no fixtures were modelled" and "You can check the turning
+    space against the fixtures shown in the room" are not backed. The stored sources (§603.2.1 requirement
+    and paraphrase) say only that a turning space complying with 304 must be provided within the room.
+    They say nothing about fixtures, about fixtures affecting the turning space, or about checking
+    against fixtures. Why the result is open is a statement about PlanCheck, not the code, and the
+    sources do not give that reason.'
+  labelled_at: '2026-12-10T19:44:11.858Z'
 - id: 99
   run: 3
   prompt_hash: 6b5cafa230a1e09fef0c9cfb7304e86f4ce271c1756de6f250e7924567f142a8
@@ -3225,8 +3349,12 @@ items:
     - 'paraphrase: A toilet or bathing room needs a turning space inside the room: a circle, or a
       T-shaped space.'
     - 'requirement: Turning space complying with 304 shall be provided within the room.'
-  label: null
-  note: null
+  label: unsupported
+  note: 'Not backed: "model the fixtures in section so knee-and-toe clearance can be credited." Neither
+    the stored §603.2.1 sources nor the full §603.2.1 text mention knee and toe clearance or crediting
+    it toward turning space (that is in §304, which isn''t cited or stored). Also, "confirm whether
+    a scoping exception applies" has no stored exception to rest on.'
+  labelled_at: '2026-12-10T19:48:11.585Z'
 - id: 100
   run: 3
   prompt_hash: c8967c6a66a928cdc56a4331c20e09cbf6154f65cb25c2371a0d8a7c593dc7c4
@@ -3260,5 +3388,6 @@ items:
     - 'exception: Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing
       spaces on long narrow routes. The tool does not check them. Source text: Except as provided
       in 403.5.2 and 403.5.3'
-  label: null
+  label: supported
   note: null
+  labelled_at: '2026-12-10T19:48:44.654Z'

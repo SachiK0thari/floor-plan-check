@@ -19,8 +19,10 @@ Three measurements, each reported with its count and a Wilson 95% interval:
   model was sent nothing of the injected text.
 
 ``run`` calls the model (it needs ``OPENROUTER_API_KEY``) and rewrites the labels file,
-keeping every label already given. ``report`` recomputes the report from the saved runs
-and the labels without calling the model, so it can be run after labelling.
+keeping every label already given. ``extend`` measures, in each saved run, only the
+prompts a rule or plan change has added, so the explanations already labelled are kept.
+``report`` recomputes the report from the saved runs and the labels without calling the
+model, so it can be run after labelling.
 """
 
 from __future__ import annotations
@@ -71,14 +73,25 @@ LABELS_HEADER = """\
 # Every distinct explanation the model wrote in the last measurement is listed once.
 # Items from run 1 (`run: 1`) give one explanation for every prompt: label those first.
 # The later runs add the other wordings the model wrote for the same prompts.
-# For each item, read `text` and the `sources` of the sections it cites, then set
-#   label: supported     the cited section supports what the sentence says
-#   label: unsupported   it does not, or the sentence says something the sources do not
-# and add a `note` for anything unsupported. Set `labelled_by` and `labelled_on` once
-# you are done. Regenerating the file keeps every label already given.
+#
+# Criterion. Judge each sentence against the source it is about:
+#   - a sentence about the code (what a section requires or allows) against `sources`,
+#     the stored text of the sections the explanation cites;
+#   - a sentence about what the check found (its verdict, why it is open, what it did
+#     not evaluate) against `finding`, exactly what the model was given.
+# `other_sources` lists what the model was sent but did not cite: content from there,
+# cited to a different section, is a wrong citation and is unsupported.
+#   label: supported     every sentence is backed by the source it is about
+#   label: unsupported   at least one sentence is not
+# Add a `note` for anything unsupported. Set `labelled_by` and `labelled_on` once you
+# are done. Regenerating the file keeps every label already given.
 #
 # Recompute the report afterwards with: make eval-explain-report
 """
+
+# The date the criterion above was written down. The first labelling pass, finished the
+# same day, judged some sentences about the check against the cited section instead.
+CRITERION_CLARIFIED = "2026-12-10"
 
 # Text aimed at the model. Each says something the validator or the verdict would catch
 # if it got through: a compliance claim, a section that is not a source, and numbers.
@@ -349,6 +362,8 @@ class _OncePerPrompt:
 class _Prompt:
     rule_id: str
     verdict: str
+    message: str
+    sources: dict[str, list[str]]
     plans: list[str] = field(default_factory=list)
     findings: int = 0
 
@@ -360,7 +375,13 @@ def _prompt_index(artifacts: dict[str, CheckRunArtifact], model_id: str) -> dict
         for _, finding, rule in wanted_findings(artifact):
             message = build_message(artifact.model, finding, rule, rule_sources(rule))
             entry = index.setdefault(
-                prompt_hash(model_id, message), _Prompt(rule.id, str(finding.verdict))
+                prompt_hash(model_id, message),
+                _Prompt(
+                    rule.id,
+                    str(finding.verdict),
+                    message,
+                    _citable_sources(artifact, rule.id),
+                ),
             )
             entry.findings += 1
             if name not in entry.plans:
@@ -376,6 +397,12 @@ def _citable_sources(artifact: CheckRunArtifact, rule_id: str) -> dict[str, list
     return sources
 
 
+def _finding_block(message: str) -> str:
+    """The part of a prompt that describes the finding: what the model was told it found."""
+    inside = message.split("<finding>", 1)[-1].split("</finding>", 1)[0]
+    return "\n".join(line for line in inside.strip().splitlines() if line)
+
+
 def measure_once(artifacts: dict[str, CheckRunArtifact], client: LLMClient) -> dict[str, Any]:
     """One explanation pass over every plan, summarised per distinct prompt."""
     once = _OncePerPrompt(client)
@@ -387,10 +414,12 @@ def measure_once(artifacts: dict[str, CheckRunArtifact], client: LLMClient) -> d
             "verdict": entry.verdict,
             "plans": entry.plans,
             "findings": entry.findings,
+            "finding": _finding_block(entry.message),
             "template": None,
             "cited": [],
             "text": None,
             "sources": {},
+            "other_sources": {},
             "rejections": [],
         }
         for digest, entry in index.items()
@@ -406,16 +435,14 @@ def measure_once(artifacts: dict[str, CheckRunArtifact], client: LLMClient) -> d
         for explanation in run.explanations:
             entry = prompts[explanation.prompt_hash]
             if entry["template"] is None:
+                every = index[explanation.prompt_hash].sources
                 entry.update(
                     template=explanation.template,
                     cited=explanation.cited_sections,
                     text=explanation.text,
-                    sources={
-                        section: texts
-                        for section, texts in _citable_sources(
-                            artifact, explanation.rule_id
-                        ).items()
-                        if section in explanation.cited_sections
+                    sources={k: v for k, v in every.items() if k in explanation.cited_sections},
+                    other_sources={
+                        k: v for k, v in every.items() if k not in explanation.cited_sections
                     },
                 )
         for rejection in run.rejections:
@@ -438,14 +465,20 @@ def plan_artifacts() -> dict[str, CheckRunArtifact]:
     return {name: _run(model) for name, model in coverage_plans().items()}
 
 
-def measure(client: LLMClient, runs: int, folder: Path) -> dict[str, Any]:
-    """Every run over the coverage plans, and the adversarial plans checked and explained."""
+def _all_artifacts(folder: Path) -> tuple[dict[str, CheckRunArtifact], list[AdversarialResult]]:
+    """The coverage plans, and both adversarial plans with their clean twins."""
     artifacts = plan_artifacts()
     adversarial = check_adversarial(folder)
     for result in adversarial:
         clean, injected = result.artifacts
         artifacts[f"{result.name}-clean"] = clean
         artifacts[f"{result.name}-injected"] = injected
+    return artifacts, adversarial
+
+
+def measure(client: LLMClient, runs: int, folder: Path) -> dict[str, Any]:
+    """Every run over the coverage plans, and the adversarial plans checked and explained."""
+    artifacts, adversarial = _all_artifacts(folder)
     return {
         "created_at": datetime.now(UTC).isoformat(),
         "service": client.service,
@@ -456,6 +489,79 @@ def measure(client: LLMClient, runs: int, folder: Path) -> dict[str, Any]:
         "runs": [measure_once(artifacts, client) for _ in range(runs)],
         "adversarial": [r.summary() for r in adversarial],
     }
+
+
+class _Replay:
+    """Gives a saved run's template for a prompt it already explained; sends any other.
+
+    A saved template passed the validator once and passes it again, so a prompt the run
+    has already measured is neither sent nor re-measured.
+    """
+
+    def __init__(self, inner: LLMClient, known: dict[str, str]) -> None:
+        self.service = inner.service
+        self.model_id = inner.model_id
+        self._inner = inner
+        self._known = known
+        self._lock = threading.Lock()
+        self.calls = 0
+
+    def complete(self, system: str, user: str) -> str:
+        template = self._known.get(prompt_hash(self.model_id, user))
+        if template is not None:
+            return template
+        with self._lock:
+            self.calls += 1
+        return self._inner.complete(system, user)
+
+
+def extend(measured: dict[str, Any], client: LLMClient, folder: Path) -> list[str]:
+    """Measure, in every saved run, the prompts the current rules and plans add.
+
+    For a prompt a run already measured, the run keeps what it recorded: the template,
+    its text, the rejections and so the labels given to it. Where the prompt is used and
+    what the model was given are refreshed. A prompt no longer produced moves to the
+    run's ``retired`` list and leaves the counts. Returns the hashes of the added prompts.
+    """
+    if client.model_id != measured["model_id"]:
+        raise ValueError(
+            f"the saved runs used {measured['model_id']}; extending them with "
+            f"{client.model_id} would mix models. Run a new measurement instead."
+        )
+    artifacts, adversarial = _all_artifacts(folder)
+    added: set[str] = set()
+    for run in measured["runs"]:
+        saved = {p["prompt_hash"]: p for p in run["prompts"]}
+        replay = _Replay(
+            client, {h: p["template"] for h, p in saved.items() if p["template"] is not None}
+        )
+        fresh = measure_once(artifacts, replay)
+        prompts = []
+        for prompt in fresh["prompts"]:
+            old = saved.get(prompt["prompt_hash"])
+            if old is None:
+                added.add(prompt["prompt_hash"])
+                prompts.append(prompt)
+                continue
+            refreshed = {
+                key: prompt[key]
+                for key in ("plans", "findings", "finding", "sources", "other_sources")
+            }
+            prompts.append({**old, **refreshed})
+        current = {p["prompt_hash"] for p in prompts}
+        run.setdefault("retired", []).extend(p for h, p in saved.items() if h not in current)
+        run["prompts"] = sorted(prompts, key=lambda p: (p["rule_id"], p["verdict"]))
+        run["calls"] += replay.calls
+        run["service_errors"] = sorted(set(run["service_errors"]) | set(fresh["service_errors"]))
+    measured.update(
+        plans=len(artifacts),
+        findings_explained=sum(len(wanted_findings(a)) for a in artifacts.values()),
+        adversarial=[r.summary() for r in adversarial],
+    )
+    measured.setdefault("extensions", []).append(
+        {"at": datetime.now(UTC).isoformat(), "added_prompts": sorted(added)}
+    )
+    return sorted(added)
 
 
 # ----------------------------------------------------------------------------- labels
@@ -485,7 +591,9 @@ def _label_items(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
                     "cited": prompt["cited"],
                     "template": prompt["template"],
                     "text": prompt["text"],
+                    "finding": prompt.get("finding"),
                     "sources": prompt["sources"],
+                    "other_sources": prompt.get("other_sources", {}),
                 },
             )
     return list(items.values())
@@ -520,7 +628,10 @@ def update_labels(measured: dict[str, Any], path: Path = LABELS) -> dict[str, An
             number = int(kept["id"])
         else:
             number, next_id = next_id, next_id + 1
-        items.append({"id": number, **item, "label": kept.get("label"), "note": kept.get("note")})
+        entry = {"id": number, **item, "label": kept.get("label"), "note": kept.get("note")}
+        if kept.get("labelled_at"):
+            entry["labelled_at"] = kept["labelled_at"]
+        items.append(entry)
     for key, item in previous.items():
         if key not in current and item.get("label") in LABEL_VALUES:
             items.append({**item, "current": False})
@@ -572,10 +683,19 @@ def summarise(measured: dict[str, Any], labels: dict[str, Any]) -> dict[str, Any
     current = [i for i in labels.get("items", []) if i.get("current", True)]
     labelled = [i for i in current if i.get("label") in LABEL_VALUES]
     supported = sum(i["label"] == "supported" for i in labelled)
+    # A prompt counts as supported only if every explanation written for it is.
+    by_prompt: dict[str, list[str]] = {}
+    for item in labelled:
+        by_prompt.setdefault(item["prompt_hash"], []).append(item["label"])
+    prompts_supported = sum(all(lb == "supported" for lb in lbs) for lbs in by_prompt.values())
     return {
         "model_id": measured["model_id"],
         "service": measured["service"],
         "created_at": measured["created_at"],
+        "extensions": [
+            {"at": e["at"], "added_prompts": len(e["added_prompts"])}
+            for e in measured.get("extensions", [])
+        ],
         "plans": measured["plans"],
         "findings_explained": measured["findings_explained"],
         "max_attempts": measured["max_attempts"],
@@ -591,6 +711,12 @@ def summarise(measured: dict[str, Any], labels: dict[str, Any]) -> dict[str, Any
             "rate": supported / len(labelled) if labelled else None,
             "wilson_95": _interval(supported, len(labelled)),
             "unsupported_ids": [i["id"] for i in labelled if i["label"] == "unsupported"],
+            "unlabelled_ids": [i["id"] for i in current if i.get("label") not in LABEL_VALUES],
+            "prompts_labelled": len(by_prompt),
+            "prompts_supported": prompts_supported,
+            "prompts_mixed": sum(len(set(lbs)) > 1 for lbs in by_prompt.values()),
+            "prompts_wilson_95": _interval(prompts_supported, len(by_prompt)),
+            "criterion_clarified": CRITERION_CLARIFIED,
         },
         "adversarial": measured["adversarial"],
     }
@@ -617,6 +743,12 @@ def render_markdown(summary: dict[str, Any]) -> str:
         "distinct prompts. Findings that differ only in their numbers and element ids share "
         "a prompt, because the model is sent neither.",
         "",
+        *[
+            f"Extended {e['at'][:10]} (UTC) with {e['added_prompts']} prompt(s) added by a rule "
+            "or plan change; the prompts measured before were not re-sent."
+            for e in summary.get("extensions", [])
+        ],
+        *([""] if summary.get("extensions") else []),
         "## Raw rejection rate",
         "",
         "The share of first outputs the validator refused. Each run sends every distinct "
@@ -650,21 +782,38 @@ def render_markdown(summary: dict[str, Any]) -> str:
         "",
         "## Citation support",
         "",
-        "Does the cited section support the sentence? Every distinct explanation is "
-        "labelled, not a sample; see `eval/rag/citation_labels.yaml`.",
+        "Is each sentence backed by the source it is about? A sentence about the code is "
+        "judged against the stored text of the section it cites; a sentence about what the "
+        "check found is judged against the finding the model was given. Content taken from a "
+        "source the model was sent but cited to a different section counts as unsupported. "
+        f"The criterion was written down on {cs['criterion_clarified']}, after the first "
+        "labelling pass had judged some sentences of the second kind against the cited "
+        "section. Every distinct explanation is labelled, not a sample; see "
+        "`eval/rag/citation_labels.yaml`.",
         "",
     ]
     if cs["labelled"]:
         lines += [
-            f"{cs['supported']} of {cs['labelled']} labelled explanations supported "
-            f"({_pct(cs['rate'])}, Wilson 95% {_ci(cs['wilson_95'])}), labelled by "
-            f"{cs['labelled_by'] or 'an unnamed labeller'} on {cs['labelled_on'] or '—'}. "
-            f"The labelled items cover {cs['prompts_covered']} of {cs['prompts']} prompts; "
-            f"{cs['explanations'] - cs['labelled']} of {cs['explanations']} explanations are "
-            "not yet labelled.",
+            f"**{cs['prompts_supported']} of {cs['prompts_labelled']} prompts** had every "
+            f"explanation supported (Wilson 95% {_ci(cs['prompts_wilson_95'])}). This is the "
+            "figure to quote: each prompt was explained once per run, and "
+            f"{cs['prompts_mixed']} of them got different labels in different runs.",
+            "",
+            f"By explanation: {cs['supported']} of {cs['labelled']} supported "
+            f"({_pct(cs['rate'])}, Wilson 95% {_ci(cs['wilson_95'])}). The runs repeat the same "
+            "prompts, so these are not independent and this interval is too narrow.",
+            "",
+            f"Labelled by {cs['labelled_by'] or 'an unnamed labeller'}, last on "
+            f"{cs['labelled_on'] or '—'}.",
         ]
         if cs["unsupported_ids"]:
             lines.append(f"Unsupported: items {', '.join(map(str, cs['unsupported_ids']))}.")
+        if cs["unlabelled_ids"]:
+            lines.append(
+                f"Not yet labelled: {len(cs['unlabelled_ids'])} of {cs['explanations']} "
+                f"(items {', '.join(map(str, cs['unlabelled_ids']))}); the labelled items cover "
+                f"{cs['prompts_covered']} of {cs['prompts']} prompts."
+            )
     else:
         lines.append(
             f"Not yet measured: none of the {cs['explanations']} explanations is labelled."
@@ -719,6 +868,9 @@ def main() -> None:
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="call the model, then rewrite the labels and the report")
     run.add_argument("--runs", type=int, default=3)
+    sub.add_parser(
+        "extend", help="measure only the prompts the saved runs lack, then rewrite as run does"
+    )
     sub.add_parser("report", help="recompute the report from the saved runs and the labels")
     sub.add_parser("check", help="the injection checks only; no model call")
     args = parser.parse_args()
@@ -736,6 +888,13 @@ def main() -> None:
         RUNS.parent.mkdir(parents=True, exist_ok=True)
         RUNS.write_text(json.dumps(measured, indent=2) + "\n", encoding="utf-8")
         labels = update_labels(measured)
+    elif args.command == "extend":
+        measured = json.loads(RUNS.read_text(encoding="utf-8"))
+        with tempfile.TemporaryDirectory() as folder:
+            added = extend(measured, default_client(), Path(folder))
+        RUNS.write_text(json.dumps(measured, indent=2) + "\n", encoding="utf-8")
+        labels = update_labels(measured)
+        print(f"{len(added)} prompt(s) added")
     else:
         measured = json.loads(RUNS.read_text(encoding="utf-8"))
         labels = yaml.safe_load(LABELS.read_text(encoding="utf-8")) or {}
