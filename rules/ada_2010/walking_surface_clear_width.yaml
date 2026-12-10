@@ -30,7 +30,7 @@ exceptions:
     paraphrase: "Sections 403.5.2 and 403.5.3 set other widths at 180-degree turns and require passing spaces on long narrow routes. The tool does not check them."
     handling: surfaced
     quote: "Except as provided in 403.5.2 and 403.5.3"
-proves: both
+proves: fail_only
 source_url: "https://www.ada.gov/law-and-regs/design-standards/2010-stds/"
 source_text: ada_2010/2010-ada-standards.txt
 jurisdiction: null

@@ -156,7 +156,10 @@ def test_registered_engine_finding(rule: Rule) -> None:
     report = run(model, resolve(["ada_2010"]))
     findings = [f for f in report.findings if f.rule_id == rule.id]
     assert len(findings) == 1
-    assert findings[0].verdict is Verdict.PASS
+    # The check passes it, but the rule proves fail only (turns, passing spaces and
+    # protruding objects are not checked), so the engine reports unknown.
+    assert findings[0].verdict is Verdict.UNKNOWN
+    assert (findings[0].reason or "").startswith("check can only prove fail only")
 
 
 @pytest.mark.parametrize(

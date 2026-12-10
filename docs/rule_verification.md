@@ -4,12 +4,27 @@ This file records who has checked the rule files under `rules/` against their so
 
 ## Status
 
-**No ADA rule has been verified by the author.** Both checks below were done by language models. They do not meet the "author-verified" requirement in the [implementation plan](IMPROVEMENT_PLAN.md); they are evidence for the author's own check, not a replacement for it.
+**Five of the seven ADA rules are author-verified, each with stated limits.** Sachi Kothari checked them against the 2010 ADA Standards on ada.gov and the stored snapshot on 2026-12-10. The full record, with the checklist, notes and follow-ups for each rule, is [signoffs/ada_2010.yaml](signoffs/ada_2010.yaml).
+
+| Rule file | Section | Author decision | Limits accepted (also in the rule's `verified_by`) |
+|---|---|---|---|
+| `door_clear_width.yaml` | 404.2.3 | Signed with limits | A pass assumes nothing projects into the clear width below 34 in, opening depth is taken as wall thickness, and for a pair of doors the modelled leaf is assumed to be the active one. |
+| `scoping_room_doors.yaml` | 206.5.2 | Signed with limits | Every room is in scope, so a room exempt under 203 can show a group fail; 206.5.3 and 206.5.4 are not applied, so lodging and dwelling units are not covered; a group pass covers only the door checks that run. |
+| `scoping_entrances.yaml` | 206.4.1 | Signed with limits | Every exterior door counts as a public entrance and each door counts on its own, so the 60 percent share can be off either way; entrance doors are not confirmed to be on an accessible route; a group pass covers only the door checks that run. |
+| `accessible_route.yaml` | 206.2.4 | Signed with limits | A fail can be reported for a room that is exempt or not otherwise connected by a circulation path; the route check considers only door clear width, so corridors, level changes and maneuvering are not checked. |
+| `toilet_room_turning_space.yaml` | 603.2.1 | Signed with limits | Knee and toe clearance under modelled fixtures is not credited and the 213.2 exceptions are not applied, so a room that complies, or need not, can show a fail; only rooms typed bathroom are checked. |
+| `walking_surface_clear_width.yaml` | 403.5.1 | **Held** | Not signed. The author asked for `proves: both` to become `fail_only`, because a pass ignored 180 degree turns (403.5.2), passing spaces (403.5.3) and protruding objects (307.5). That change was made on 2026-12-10; the rule waits for its re-review. |
+| `door_maneuvering_clearance.yaml` | 404.2.4.1 | Not reviewed | Waits on decision 12 (the open discrepancy below) and decision 6 (double-leaf doors). |
+
+The rules still unsigned keep `verified_by: "Not author-verified. ..."`. Their `status: verified` means only that every value and quote is machine-matched to the snapshot.
 
 | Check | Date | Done by | Method |
 |---|---|---|---|
 | First | 2026-11-05 | Claude Code (model not recorded) | Read each value from the ada.gov text. Every quote is matched to the stored snapshot by `quote_problems` in the test suite. |
 | Second | 2026-11-22 | Claude Opus, run as a separate agent | Read all seven rule files and the snapshot [rules/sources/ada_2010/2010-ada-standards.txt](../rules/sources/ada_2010/2010-ada-standards.txt). It was not shown the first check's conclusions, was told not to rely on memory of the standard, and changed no files. |
+| Third | 2026-12-10 | Sachi Kothari (author) | Reviewed six rules one at a time against ada.gov and the snapshot, with a five-item checklist per rule and a recorded decision. Discussed on a review page where a language model answered questions and looked up the stored text; the decisions are the author's. |
+
+The first two checks were done by language models. They are evidence for the author's check, not a replacement for it.
 
 The second check covered, for every rule: section numbers, each value and unit, each quote (found verbatim under the cited section), the meaning of the rule against the section, and internal consistency.
 
@@ -37,10 +52,10 @@ This was confirmed against the snapshot table after the second check reported it
 
 ## Notes that could change a verdict
 
-These are the second model's observations. They have not been reviewed by the author.
+These are the second model's observations. The author reviewed them in the third check: each is either accepted as a stated limit in the table above or listed as a follow-up in [signoffs/ada_2010.yaml](signoffs/ada_2010.yaml). The double-leaf note on the maneuvering rule is still open.
 
 - **`walking_surface_clear_width.yaml`**
-  - The rule declares `proves: both`, but a 36 in corridor with a 180-degree turn would pass, while 403.5.2 requires 42 in approaching the turn and 48 in at it [1320].
+  - The rule declared `proves: both`, but a 36 in corridor with a 180-degree turn would pass, while 403.5.2 requires 42 in approaching the turn and 48 in at it [1320]. Fixed on 2026-12-10: the rule now declares `proves: fail_only`.
   - The filter selects every corridor. The source applies only to walking surfaces that are part of an accessible route [1310].
   - The employee work area exception to 403.5 is not mentioned [1315].
 - **`accessible_route.yaml`**

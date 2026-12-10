@@ -120,8 +120,11 @@ def test_corridor_widening_monotonicity_and_uncertainty() -> None:
     for width in (800, 900, 914.4, 950, 1000):
         report = run(corridor_plan(width), resolve(["ada_2010"]))
         results.append(report.for_rule("ada2010.walking-surface-clear-width")[0].verdict)
-    first_pass = results.index(Verdict.PASS)
-    assert all(v is Verdict.PASS for v in results[first_pass:])
+    # Widening never brings a fail back. The rule proves fail only, so a corridor that
+    # clears the minimum is unknown, not pass (403.5.2 turns and protrusions are unchecked).
+    assert results[0] is Verdict.FAIL
+    first_clear = next(i for i, v in enumerate(results) if v is not Verdict.FAIL)
+    assert all(v is Verdict.UNKNOWN for v in results[first_clear:])
     model = corridor_plan(1000, 813.8)
     exact = run(model, resolve(["ada_2010"])).for_rule("ada2010.door-clear-width")[0]
     assert exact.verdict is Verdict.PASS

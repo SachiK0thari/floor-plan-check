@@ -90,7 +90,7 @@ The route is split by the **demo line**, added on November 23, 2026 at the autho
 - [x] Stage 1: a plan with no identified entrance returns `unknown`. (A3) Done November 24, 2026.
 - [x] Stage 1: every check returns all the measurements it makes, and the accessible route is drawn as a line. (C6) Done November 24, 2026.
 - [ ] Stage 4: measure the explanation layer as specification §11.4 describes: the raw rejection rate by reason, citation support on a sample the author labels by hand, and the two adversarial plans. Report each proportion with its sample size and interval. Measurement built and run November 25, 2026 (`make eval-explain`); the rejection rate and the adversarial plans are measured. **Open: the author labels `eval/rag/citation_labels.yaml`**, at least items 1 to 34, then runs `make eval-explain-report`.
-- [ ] Author: sign the seven ADA rules (decision 1) and settle the door maneuvering discrepancy (decision 12). Recommended, not blocking; without them the findings on screen are labelled unverified.
+- [ ] Author: sign the seven ADA rules (decision 1) and settle the door maneuvering discrepancy (decision 12). Recommended, not blocking. Progress on December 10, 2026: five rules signed with stated limits; the walking-surface rule was held, changed to `proves: fail_only` as the author asked, and waits for its re-review; door maneuvering waits on decisions 12 and 6. The record is in [rule_verification.md](rule_verification.md) and [signoffs/ada_2010.yaml](signoffs/ada_2010.yaml). Note: nothing on the page or in the report shows `verified_by` today, so signing changes no on-screen label.
 - [x] Commit and push the work, and confirm the CI workflow passes on GitHub with its new steps. Done November 25, 2026: run 45732369343 passed on Python 3.11, 3.12 and 3.13, including the injection checks in `make eval`.
 - [ ] Add the measured numbers and the stated limits to the README, record the demo video and link it from the README. Numbers and limits added November 25, 2026 (README, "Measured results"); update the citation-support row once the labels are in. Open: the video.
 
@@ -266,7 +266,18 @@ These protect every later change, so they come first. (review, phase 0)
    - [ ] Test the T-shaped turning space in the room's own wall directions, so a rotated building gets the same verdict. (A5)
    - [ ] A check that raises an error does not abort the run; the error is reported in coverage. (B1)
    - [ ] Resolve the open discrepancy in the door maneuvering rule: a front-approach failure is reported as proof, although the side-approach rows of the table need less clearance. See [rule verification](rule_verification.md).
-   - [ ] Add the rule statuses `draft`, `machine_checked` and `author_verified`. The author checks the seven ADA rules against the source and signs them. (F1)
+   - [ ] The author checks the seven ADA rules against the source and signs them. (F1) Decision 1 settled on December 10, 2026: the author signs the rules; the three-state status is not adopted for now. Five signed with limits; walking surface and door maneuvering remain (see the demo checklist).
+   - [ ] Follow-ups from the December 10, 2026 sign-off, most likely to change a verdict first. Details and line references are in [signoffs/ada_2010.yaml](signoffs/ada_2010.yaml).
+     - [ ] An exempt flag on rooms, starting with 203.5 machinery spaces, so their door groups and routes give `not_applicable` instead of `fail`; rooms no circulation path reaches get the same. Serves `scoping_room_doors` and `accessible_route`.
+     - [ ] Let a fixture declare knee and toe clearance, so the turning-space check stops removing the space under a lavatory or counter (304.3.1, 304.3.2).
+     - [ ] Let a door be marked as a service or non-public entrance, and group the leaves of a pair into one entrance judged on at least one compliant leaf (206.4.1, 206.5.1).
+     - [ ] Select only corridors on an accessible route for the walking-surface rule (403.1).
+     - [ ] Fill in the per-type clear-width deductions in `configs/verdict.yaml`; until then a door with no modelled clear width is `unknown`.
+     - [ ] An optional opening-depth field, so cased or deep-return openings are judged against 36 in (404.2.3).
+     - [ ] Confirm the model records the active leaf of a double door (404.2.2).
+     - [ ] Mark clusters of single-user toilet rooms for the 213.2 exception.
+     - [ ] Confirm the turning-space guard band is wider than the T search's 10 mm grid step.
+     - [ ] Give each check in `make budget` its own random seed. Today all checks share one sequence, so a change to one rule moves another check's estimate: making the walking-surface rule `fail_only` moved the door maneuvering row from 10 mm to 5 mm.
 
 10. **Prepare rules and jurisdictions for real local codes.** (review, phase 2)
     - [ ] Let an adoption record hold successive adoptions with dates, selected by the permit date. (C1)
@@ -519,14 +530,14 @@ Starts after M9. These layers reuse the building model, check engine, reports an
 - Independently hand-checked plans and the CAD-drawn evaluation set, including the egress cases and their hand-measured travel distance, common path and dead-end length.
 - PDF-library licensing decision before adding a copyleft dependency.
 - Dataset access/licence confirmation and external exporter checks. CubiCasa5K and a GPU are needed for the computer vision slice, the first work after the demo.
-- Sign-off on the seven ADA rules against the source text.
+- Sign-off on the remaining two ADA rules: the walking-surface rule after its change, and door maneuvering after decisions 12 and 6.
 - For Stage 2 of the life safety plan: the egress values read from the author's own copy of each adopted code.
 
 ### Decisions
 
 Each decision is described in the design notes under the item number given. Work that depends on an open decision waits for it.
 
-1. **Rule verification (F1):** adopt the three-state status, or sign the seven ADA rules yourself. Recommended: the three-state status.
+1. **Rule verification (F1): settled.** The author signs the rules; the three-state status is not adopted for now. Decided December 10, 2026, when five rules were signed with stated limits; see [rule_verification.md](rule_verification.md).
 2. **CAD drawing convention (D1):** approve or change the layer and block convention, name the fixture and corridor-path layers, and decide whether to narrow M2.5's PDF requirement to tagged PDFs. Recommended: narrow it.
 3. **Frameworks (D3, D4):** FastAPI with uvicorn for the API; React, TypeScript and Vite for the page; Playwright for browser tests. Each needs its licence logged.
 4. **Country list (C3): settled.** A checked-in table holding India and the USA, not the LGPL `pycountry` package. Settled on November 22, 2026 by the scope decision.
@@ -551,7 +562,7 @@ Parts A to F list defects found in a full read of the code and the design change
 ### Updates since the review
 
 - **Scope (November 22, 2026):** the author limited the project to India and the USA for now. C3's country list is therefore a two-entry table, and decision 4 is settled in favour of the checked-in table.
-- **Rule verification (F1):** a second model re-checked the seven ADA rules against the stored text on November 22, 2026. Values, units, sections and quotes were confirmed; one meaning discrepancy is open in the maneuvering-clearance rule. The record is in [docs/rule_verification.md](rule_verification.md), and each rule's `verified_by` line now says it is not author-verified. Author sign-off is still required.
+- **Rule verification (F1):** a second model re-checked the seven ADA rules against the stored text on November 22, 2026. Values, units, sections and quotes were confirmed; one meaning discrepancy is open in the maneuvering-clearance rule. The record is in [docs/rule_verification.md](rule_verification.md), and each rule's `verified_by` line now says it is not author-verified. Author sign-off is still required. On December 10, 2026 the author signed five rules with stated limits and held the walking-surface rule for a change to `proves: fail_only`, which was made the same day.
 - **Part G added:** making a life safety plan, requested by the author on November 22, 2026.
 - **One file (November 23, 2026):** `PRD.md` was merged into this file, which lives in `docs/` and is tracked in Git. C7 and F2 were added to the checklist, and F2 was done. The uncertainty convention in A4 was settled. The coverage gate (E4) was added with the author's approval. The specification was updated for the India and USA scope and the life safety plan. C7 moved to phase 2 in the order of work, because the life safety plan needs its cache.
 

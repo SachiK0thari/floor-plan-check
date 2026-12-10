@@ -10,7 +10,7 @@ Seed: 20261109; trials per setting: 200. Invalid geometry counts as changed, not
 |---|---:|---:|---:|---:|
 | accessible_route_exists | 5 | 0.01 | 17.3205 | 147 |
 | corridor_min_width | 2 | 0.005 | 6.9282 | 367 |
-| door_maneuvering_clearance | 10 | 0.005 | 34.641 | 74 |
+| door_maneuvering_clearance | 5 | 0.005 | 17.3205 | 147 |
 | opening_clear_width | 5 | 0.01 | 17.3205 | 147 |
 | turning_space | 2 | 0.005 | 6.9282 | 367 |
 

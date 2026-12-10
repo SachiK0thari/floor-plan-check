@@ -1,0 +1,162 @@
+# Author sign-offs for rules/ada_2010/, recorded 2026-12-10 by Sachi Kothari.
+#
+# How to apply (in Claude Code):
+#   For each rule with decision "sign_with_limits" or "sign", write verified_by
+#   into the rule file exactly as given below. For a rule with decision "hold",
+#   leave verified_by as it is, make the change described in notes, then re-review.
+#   Then update docs/rule_verification.md and the plan, and run
+#   make validate-rules and make test.
+#
+# verified_by follows the sign-off page's format:
+#   Author-verified: <name>, <date>, against the 2010 ADA Standards on ada.gov and
+#   the stored snapshot. Limits accepted: <limits>. Earlier model checks: docs/rule_verification.md
+
+signer: Sachi Kothari
+date: 2026-12-10
+summary: 5 signed with limits, 1 held (walking_surface_clear_width)
+# Applied to the rule files on 2026-12-10. The entrances limits gained the clause
+# "entrance doors are not confirmed to be on an accessible route", matching its
+# checklist item marked as an issue. The walking-surface change (proves: fail_only)
+# is made; that rule waits for its re-review.
+
+rules:
+  - file: rules/ada_2010/door_clear_width.yaml
+    id: ada2010.door-clear-width
+    section: "404.2.3"
+    decision: sign_with_limits
+    checklist: {values: ok, measure: ok, double: ok, proves: ok, applies: ok}
+    limits: >-
+      A pass assumes nothing projects into the clear width below 34 in, opening
+      depth is taken as wall thickness, and for a pair of doors the modelled leaf
+      is assumed to be the active one.
+    notes: >-
+      Values, quotes and the 36 in deep-opening exception match 404.2.3 [L1336].
+      Gaps that don't change a verdict: exception 2 (closers/stops at 78 in) is not
+      recorded, since it concerns height [L1339]; the paraphrase drops "swinging
+      doors" and "door open 90°" from the measuring method; "the pair is not
+      measured together" is inferred from 404.2.2, not stated [L1335]. The
+      alteration latch-stop exception is surfaced, not computed; that errs strict.
+      Follow-ups: fill in the per-type deductions in configs/verdict.yaml (until
+      then a door with no modelled clear width comes out unknown); add an optional
+      opening-depth field so cased or deep-return openings are judged against
+      36 in; confirm the model records the active leaf for double doors.
+    verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: A pass assumes nothing projects into the clear width below 34 in, opening depth is taken as wall thickness, and for a pair of doors the modelled leaf is assumed to be the active one. Earlier model checks: docs/rule_verification.md"
+
+  - file: rules/ada_2010/scoping_room_doors.yaml
+    id: ada2010.scoping.room-doors
+    section: "206.5.2"
+    decision: sign_with_limits
+    checklist: {quote: ok, reading: ok, exempt: ok, lodging: ok, applies: ok}
+    limits: >-
+      Every room is in scope, so a room exempt under 203 can show a group fail;
+      206.5.3 and 206.5.4 are not applied, so lodging and dwelling units are not
+      covered; a group pass covers only the door checks that run.
+    notes: >-
+      Quote matches 206.5.2 [L566]; "at least one door per room must comply" is the
+      right reading. "Complying with these requirements" limits the rule to spaces
+      the Standards require to be accessible, which is why 203-exempt rooms are a
+      gap (machinery spaces 203.5 [L435] are the common case). Lodging is accepted
+      only because the demo building types are not transient lodging or dwelling
+      units with mobility features; there, every door into and within a guest room
+      or unit must comply [L567]-[L569]. A group pass currently reflects door clear
+      width only, since door_maneuvering_clearance waits on decision 12. Rooms with
+      no door get no obligation here; the route check reports them unknown. Windows
+      are excluded. Follow-up: add an exempt flag on rooms, starting with 203.5
+      machinery spaces, so their groups show not applicable instead of fail.
+    verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: Every room is in scope, so a room exempt under 203 can show a group fail; 206.5.3 and 206.5.4 are not applied, so lodging and dwelling units are not covered; a group pass covers only the door checks that run. Earlier model checks: docs/rule_verification.md"
+
+  - file: rules/ada_2010/scoping_entrances.yaml
+    id: ada2010.scoping.entrances
+    section: "206.4.1"
+    decision: sign_with_limits
+    checklist: {value: ok, count: ok, entrance: ok, route: issue, applies: ok}
+    limits: >-
+      Every exterior door counts as a public entrance and each door counts on its
+      own, so the 60 percent share can be off either way; entrance doors are not
+      confirmed to be on an accessible route; a group pass covers only the door
+      checks that run.
+    notes: >-
+      The 60 percent value and quote match 206.4.1 [L549]. ceil(0.6 x n), minimum 1,
+      is the right reading of "at least 60 percent", and no exterior doors gives
+      unknown (A3). The error runs both ways: compliant service doors or both leaves
+      of a compliant pair can make up the share, so a group pass is not proof, as
+      well as non-compliant service doors raising the count. Not covered: the
+      alteration and historic-building exceptions to 206.4 [L547]-[L548], and
+      206.4.2-206.4.9 (surfaced as not checked). 206.4 also requires entrance doors
+      to be on an accessible route [L545]; the route rule does not confirm this,
+      because it starts from any exterior door (checklist item "route" marked as an
+      issue for this reason). Follow-ups: let a door be marked as service or
+      non-public; group the leaves of a pair into one entrance judged on at least
+      one compliant leaf (206.5.1, [L565]).
+    verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: Every exterior door counts as a public entrance and each door counts on its own, so the 60 percent share can be off either way; entrance doors are not confirmed to be on an accessible route; a group pass covers only the door checks that run. Earlier model checks: docs/rule_verification.md"
+
+  - file: rules/ada_2010/accessible_route.yaml
+    id: ada2010.accessible-route
+    section: "206.2.4"
+    decision: sign_with_limits
+    checklist: {quote: ok, failonly: ok, exempt: ok, lenient: ok, applies: ok}
+    limits: >-
+      A fail can be reported for a room that is exempt or not otherwise connected
+      by a circulation path; the route check considers only door clear width, so
+      corridors, level changes and maneuvering are not checked.
+    notes: >-
+      Quote matches 206.2.4 [L496]. fail_only is right: a plan cannot show the
+      slopes, steps and thresholds an accessible route depends on, so a route found
+      on plan is reported as unknown. Searching from any exterior door rather than
+      only accessible entrances is lenient and can only miss a fail. A room with no
+      connectivity record comes out unknown. The exceptions paraphrase leaves out
+      the conditions on the courtroom and mezzanine exceptions and does not name the
+      fixed-seating one [L498]-[L500]. Door verdicts come from door_clear_width and
+      carry its limits. Follow-up: report exempt rooms, and rooms no circulation
+      path reaches, as not applicable instead of fail; this can share the
+      exempt-room flag planned for scoping_room_doors.
+    verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: A fail can be reported for a room that is exempt or not otherwise connected by a circulation path; the route check considers only door clear width, so corridors, level changes and maneuvering are not checked. Earlier model checks: docs/rule_verification.md"
+
+  - file: rules/ada_2010/walking_surface_clear_width.yaml
+    id: ada2010.walking-surface-clear-width
+    section: "403.5.1"
+    decision: hold
+    checklist: {values: ok, proves: ok, selection: ok, turns: ok, applies: ok}
+    limits: null
+    notes: >-
+      Change proves from both to fail_only. A pass ignores 180 degree turns
+      (403.5.2), passing spaces (403.5.3) and protruding objects (307.5), none of
+      which the tool checks. Update eval/compliance/expected.yaml so the wide
+      fixture's corridor expects unknown instead of pass. Values and quotes match
+      403.5.1 and its exception. Also known: every corridor is selected, not only
+      corridors on an accessible route, so a service corridor can get a fail the
+      Standards don't require. The employee work area exception is not applied
+      [L1315]; leaving it out can only make the tool stricter.
+    verified_by: null
+    after_change:
+      decision: sign_with_limits
+      limits: >-
+        Every corridor is selected, not only those on an accessible route, so a
+        service corridor can fail; 180 degree turns, passing spaces and protruding
+        objects are not checked.
+      note: Re-review on the sign-off page after the change; do not write verified_by until then.
+
+  - file: rules/ada_2010/toilet_room_turning_space.yaml
+    id: ada2010.toilet-room-turning-space
+    section: "603.2.1"
+    decision: sign_with_limits
+    checklist: {values: ok, within: ok, knee: ok, scoping: ok, applies: ok}
+    limits: >-
+      Knee and toe clearance under modelled fixtures is not credited and the 213.2
+      exceptions are not applied, so a room that complies, or need not, can show a
+      fail; only rooms typed bathroom are checked.
+    notes: >-
+      Values, units and quotes match 304.3.1, 304.3.2 and 603.2.1. fail_only is
+      right, so a fit is reported as unknown. Door swings are not subtracted, which
+      is correct under 304.4 and 603.2.3 [L1210], [L1789]. The rule-file check
+      confirms the T arithmetic (36 + 24 = 60; 36 + 2 x 12 = 60). Any fail next to a
+      lavatory should be checked by hand until knee and toe clearance is credited.
+      Gaps that don't change a verdict: the knee-and-toe exception cites only
+      304.3.1, and 304.3.2 has a narrower version (end of the base or one arm only)
+      [L1207]; the scoping-exceptions paraphrase merges two of the four exceptions
+      and drops the conditions on the first [L675]-[L678]; 603.2.3 (doors not
+      swinging into fixture clear floor space) is not checked. Follow-ups, most
+      important first: let fixtures declare knee and toe clearance; mark clusters of
+      single-user rooms; confirm the guard band is wider than the T search's 10 mm
+      grid step.
+    verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: Knee and toe clearance under modelled fixtures is not credited and the 213.2 exceptions are not applied, so a room that complies, or need not, can show a fail; only rooms typed bathroom are checked. Earlier model checks: docs/rule_verification.md"

@@ -3,15 +3,16 @@
   "engine_version": "0.1.0",
   "engine": {
     "version": "0.1.0",
-    "git_sha": "56965bcb20fb0738d20e93a645356585d104a6d1",
+    "git_sha": "a848d1cb12b88ba1e26c6222824b9862b5b2902c",
     "git_dirty": true,
-    "source_sha256": "48281c7b012b3e18b52cd7b23ccbe4e9830a0dfc4a91b34222bc17ded91e28dd",
-    "python_version": "3.12.0",
+    "source_sha256": "b5d6b485c4f613d0e3dfdca63d494ad1aa6c6cde31ec5397a37d7cc1ec681719",
+    "python_version": "3.13.5",
     "installed_packages": {
       "PyYAML": "6.0.3",
       "Pygments": "2.21.0",
       "annotated-types": "0.8.0",
       "ast_serialize": "0.13.1",
+      "coverage": "7.17.5",
       "ezdxf": "1.4.5",
       "fonttools": "4.68.0",
       "hypothesis": "6.170.14",
@@ -35,6 +36,7 @@
       "pyparsing": "3.3.3",
       "pypdf": "7.0.0",
       "pytest": "9.2.0",
+      "pytest-cov": "7.1.0",
       "python-dateutil": "4.0.0",
       "ruff": "0.17.3",
       "shapely": "2.2.0",
@@ -70,10 +72,10 @@
     },
     {
       "check": "door_maneuvering_clearance",
-      "geometry_sigma_mm": 10.0,
+      "geometry_sigma_mm": 5.0,
       "scale_sigma": 0.005,
-      "max_world_mm_per_pixel": 34.64101615137754,
-      "minimum_dpi_at_1_100": 74
+      "max_world_mm_per_pixel": 17.32050807568877,
+      "minimum_dpi_at_1_100": 147
     },
     {
       "check": "opening_clear_width",
@@ -94,7 +96,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 0.0,
@@ -115,7 +117,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 0.5,
@@ -136,7 +138,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 1.0,
@@ -157,7 +159,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 2.0,
@@ -178,7 +180,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 5.0,
@@ -200,7 +202,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 10.0,
@@ -222,7 +224,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 25.0,
@@ -244,7 +246,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -265,7 +267,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -286,7 +288,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -307,7 +309,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -328,7 +330,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -349,7 +351,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -370,7 +372,7 @@
     {
       "check": "accessible_route_exists",
       "rule_id": "ada2010.accessible-route",
-      "rule_sha256": "0c99d82a0654061fdb5e0a0e08a4ce475063cd75e7de8d2833aea5ad09fec5fe",
+      "rule_sha256": "bbc167fb6296d9179340c2843051f368a9a3509ed9480064d3689167e87b51be",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -391,7 +393,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 0.0,
@@ -412,7 +414,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 0.5,
@@ -433,7 +435,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 1.0,
@@ -454,7 +456,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 2.0,
@@ -475,7 +477,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 5.0,
@@ -497,7 +499,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 10.0,
@@ -519,7 +521,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 25.0,
@@ -540,7 +542,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -561,7 +563,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -582,7 +584,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -603,7 +605,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -624,7 +626,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -645,7 +647,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -666,7 +668,7 @@
     {
       "check": "corridor_min_width",
       "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "rule_sha256": "38e45bd61643c837d283f0e2329afa4bffceaa5d0bc73a14dfd969a69b5b7331",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -686,9 +688,604 @@
       "qualifies": false
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 0.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 0.5,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 1.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 2.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 5.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 10.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 183,
+      "trials": 200,
+      "counts": {
+        "fail": 183,
+        "borderline": 17
+      },
+      "retention": 0.915,
+      "wilson_95": [
+        0.8681041292843443,
+        0.9462542498225244
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 25.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 143,
+      "trials": 200,
+      "counts": {
+        "borderline": 54,
+        "fail": 143,
+        "unknown": 3
+      },
+      "retention": 0.715,
+      "wilson_95": [
+        0.6488465397039482,
+        0.7730499699538271
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0001,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0005,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.001,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0025,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.005,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "door_maneuvering_clearance",
+      "rule_id": "ada2010.door-maneuvering-clearance",
+      "rule_sha256": "b5a0d5b478cff290349c42580e1c18a4af99e56e27343f241da6a928410fac96",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.01,
+      "baseline": "fail",
+      "matched": 187,
+      "trials": 200,
+      "counts": {
+        "fail": 187,
+        "unknown": 13
+      },
+      "retention": 0.935,
+      "wilson_95": [
+        0.8919809207009312,
+        0.961623645350847
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 0.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 0.5,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 1.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 2.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 5.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 10.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 140,
+      "trials": 200,
+      "counts": {
+        "fail": 140,
+        "borderline": 60
+      },
+      "retention": 0.7,
+      "wilson_95": [
+        0.6332093162728074,
+        0.7592525531762859
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 25.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 44,
+      "trials": 200,
+      "counts": {
+        "borderline": 156,
+        "fail": 44
+      },
+      "retention": 0.22,
+      "wilson_95": [
+        0.16816538358833258,
+        0.28238799918293667
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0001,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0005,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.001,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0025,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.005,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.01,
+      "baseline": "fail",
+      "matched": 199,
+      "trials": 200,
+      "counts": {
+        "fail": 199,
+        "pass": 1
+      },
+      "retention": 0.995,
+      "wilson_95": [
+        0.9722262956021069,
+        0.9991168312843989
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 0.0,
@@ -707,9 +1304,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 0.5,
@@ -728,9 +1325,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 1.0,
@@ -749,9 +1346,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 2.0,
@@ -770,74 +1367,74 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 5.0,
       "scale_sigma": 0,
       "baseline": "pass",
-      "matched": 166,
+      "matched": 200,
       "trials": 200,
       "counts": {
-        "pass": 166,
-        "borderline": 34
+        "pass": 200
       },
-      "retention": 0.83,
+      "retention": 1.0,
       "wilson_95": [
-        0.7718411637168737,
-        0.8757209208741302
+        0.9811546736227335,
+        1
       ],
-      "qualifies": false
+      "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 10.0,
       "scale_sigma": 0,
       "baseline": "pass",
-      "matched": 18,
+      "matched": 126,
       "trials": 200,
       "counts": {
-        "borderline": 182,
-        "pass": 18
+        "pass": 126,
+        "borderline": 74
       },
-      "retention": 0.09,
+      "retention": 0.63,
       "wilson_95": [
-        0.05768744886219316,
-        0.13776571876716542
+        0.5612262992405018,
+        0.6938739159014088
       ],
       "qualifies": false
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "geometry",
       "sigma_mm": 25.0,
       "scale_sigma": 0,
       "baseline": "pass",
-      "matched": 0,
+      "matched": 36,
       "trials": 200,
       "counts": {
-        "borderline": 200
+        "borderline": 164,
+        "pass": 36
       },
-      "retention": 0.0,
+      "retention": 0.18,
       "wilson_95": [
-        1.734723475976807e-18,
-        0.018845326377266575
+        0.13294625859420173,
+        0.23911475028724882
       ],
       "qualifies": false
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -856,9 +1453,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -877,9 +1474,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -898,9 +1495,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -919,9 +1516,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -940,9 +1537,9 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
@@ -961,31 +1558,30 @@
       "qualifies": true
     },
     {
-      "check": "corridor_min_width",
-      "rule_id": "ada2010.walking-surface-clear-width",
-      "rule_sha256": "f656d1278ad92077ee036ece9941edc51929fa99a134c3bd1fe88f59fb253b36",
+      "check": "opening_clear_width",
+      "rule_id": "ada2010.door-clear-width",
+      "rule_sha256": "a2410497f41822255d88637819895639666a96b1d333e4895c71f072b091f8d5",
       "margin_mm": 25.0,
       "mode": "scale",
       "sigma_mm": 0,
       "scale_sigma": 0.01,
       "baseline": "pass",
-      "matched": 146,
+      "matched": 200,
       "trials": 200,
       "counts": {
-        "pass": 146,
-        "borderline": 54
+        "pass": 200
       },
-      "retention": 0.73,
+      "retention": 1.0,
       "wilson_95": [
-        0.6645656480133157,
-        0.7867655018531416
+        0.9811546736227335,
+        1
       ],
-      "qualifies": false
+      "qualifies": true
     },
     {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 0.0,
@@ -1004,9 +1600,9 @@
       "qualifies": true
     },
     {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 0.5,
@@ -1025,9 +1621,9 @@
       "qualifies": true
     },
     {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 1.0,
@@ -1046,9 +1642,9 @@
       "qualifies": true
     },
     {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 2.0,
@@ -1067,13 +1663,183 @@
       "qualifies": true
     },
     {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
       "margin_mm": -25.0,
       "mode": "geometry",
       "sigma_mm": 5.0,
       "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 149,
+      "trials": 200,
+      "counts": {
+        "fail": 149,
+        "borderline": 51
+      },
+      "retention": 0.745,
+      "wilson_95": [
+        0.6803707417954529,
+        0.8003950482796865
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 10.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 13,
+      "trials": 200,
+      "counts": {
+        "borderline": 187,
+        "fail": 13
+      },
+      "retention": 0.065,
+      "wilson_95": [
+        0.03837635464915299,
+        0.10801907929906895
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "geometry",
+      "sigma_mm": 25.0,
+      "scale_sigma": 0,
+      "baseline": "fail",
+      "matched": 0,
+      "trials": 200,
+      "counts": {
+        "borderline": 200
+      },
+      "retention": 0.0,
+      "wilson_95": [
+        1.734723475976807e-18,
+        0.018845326377266575
+      ],
+      "qualifies": false
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0001,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0005,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.001,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.0025,
+      "baseline": "fail",
+      "matched": 200,
+      "trials": 200,
+      "counts": {
+        "fail": 200
+      },
+      "retention": 1.0,
+      "wilson_95": [
+        0.9811546736227335,
+        1
+      ],
+      "qualifies": true
+    },
+    {
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
+      "margin_mm": -25.0,
+      "mode": "scale",
+      "sigma_mm": 0,
+      "scale_sigma": 0.005,
       "baseline": "fail",
       "matched": 199,
       "trials": 200,
@@ -1089,1086 +1855,25 @@
       "qualifies": true
     },
     {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 10.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 199,
-      "trials": 200,
-      "counts": {
-        "fail": 199,
-        "unknown": 1
-      },
-      "retention": 0.995,
-      "wilson_95": [
-        0.9722262956021069,
-        0.9991168312843989
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 25.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 149,
-      "trials": 200,
-      "counts": {
-        "fail": 149,
-        "borderline": 44,
-        "unknown": 7
-      },
-      "retention": 0.745,
-      "wilson_95": [
-        0.6803707417954529,
-        0.8003950482796865
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0001,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0005,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.001,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0025,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.005,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "door_maneuvering_clearance",
-      "rule_id": "ada2010.door-maneuvering-clearance",
-      "rule_sha256": "8d921d567dd32a5a34d1e0a5a157ad4f4f080e6d165dd7624f2f535c5125bec7",
+      "check": "turning_space",
+      "rule_id": "ada2010.toilet-room-turning-space",
+      "rule_sha256": "2d47867f25f09e517e93d4efd0e39d0e0ce334601542ff07548a972df2d9c826",
       "margin_mm": -25.0,
       "mode": "scale",
       "sigma_mm": 0,
       "scale_sigma": 0.01,
       "baseline": "fail",
-      "matched": 188,
+      "matched": 178,
       "trials": 200,
       "counts": {
-        "fail": 188,
-        "unknown": 12
+        "borderline": 13,
+        "fail": 178,
+        "unknown": 9
       },
-      "retention": 0.94,
+      "retention": 0.89,
       "wilson_95": [
-        0.8980683070423372,
-        0.9653478057456681
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 0.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 0.5,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 1.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 2.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 5.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 10.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 148,
-      "trials": 200,
-      "counts": {
-        "fail": 148,
-        "borderline": 52
-      },
-      "retention": 0.74,
-      "wilson_95": [
-        0.6750925439746589,
-        0.7958616993642531
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 25.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 22,
-      "trials": 200,
-      "counts": {
-        "fail": 22,
-        "borderline": 178
-      },
-      "retention": 0.11,
-      "wilson_95": [
-        0.07377244460125303,
-        0.1609269099730149
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0001,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0005,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.001,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0025,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.005,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.01,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 0.0,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 0.5,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 1.0,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 2.0,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 5.0,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 10.0,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 144,
-      "trials": 200,
-      "counts": {
-        "pass": 144,
-        "borderline": 56
-      },
-      "retention": 0.72,
-      "wilson_95": [
-        0.6540769541334929,
-        0.7776311022605097
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "geometry",
-      "sigma_mm": 25.0,
-      "scale_sigma": 0,
-      "baseline": "pass",
-      "matched": 30,
-      "trials": 200,
-      "counts": {
-        "borderline": 170,
-        "pass": 30
-      },
-      "retention": 0.15,
-      "wilson_95": [
-        0.10713593562241995,
-        0.20605579284166659
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0001,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0005,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.001,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0025,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.005,
-      "baseline": "pass",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "pass": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "opening_clear_width",
-      "rule_id": "ada2010.door-clear-width",
-      "rule_sha256": "4d2edf4b557c44cc7ea836d28372bb3207d5fbe431a4ae5988b8645b84bee24f",
-      "margin_mm": 25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.01,
-      "baseline": "pass",
-      "matched": 199,
-      "trials": 200,
-      "counts": {
-        "pass": 199,
-        "fail": 1
-      },
-      "retention": 0.995,
-      "wilson_95": [
-        0.9722262956021069,
-        0.9991168312843989
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 0.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 0.5,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 1.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 2.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 5.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 146,
-      "trials": 200,
-      "counts": {
-        "fail": 146,
-        "borderline": 54
-      },
-      "retention": 0.73,
-      "wilson_95": [
-        0.6645656480133157,
-        0.7867655018531416
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 10.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 7,
-      "trials": 200,
-      "counts": {
-        "borderline": 193,
-        "fail": 7
-      },
-      "retention": 0.035,
-      "wilson_95": [
-        0.017055542008567192,
-        0.07047061152229073
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "geometry",
-      "sigma_mm": 25.0,
-      "scale_sigma": 0,
-      "baseline": "fail",
-      "matched": 0,
-      "trials": 200,
-      "counts": {
-        "borderline": 200
-      },
-      "retention": 0.0,
-      "wilson_95": [
-        1.734723475976807e-18,
-        0.018845326377266575
-      ],
-      "qualifies": false
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0001,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0005,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.001,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.0025,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.005,
-      "baseline": "fail",
-      "matched": 200,
-      "trials": 200,
-      "counts": {
-        "fail": 200
-      },
-      "retention": 1.0,
-      "wilson_95": [
-        0.9811546736227335,
-        1
-      ],
-      "qualifies": true
-    },
-    {
-      "check": "turning_space",
-      "rule_id": "ada2010.toilet-room-turning-space",
-      "rule_sha256": "b599807c5e98c89ca9702e2025e0806dea13b123ad6fa6840bcba67b09ac5e69",
-      "margin_mm": -25.0,
-      "mode": "scale",
-      "sigma_mm": 0,
-      "scale_sigma": 0.01,
-      "baseline": "fail",
-      "matched": 186,
-      "trials": 200,
-      "counts": {
-        "fail": 186,
-        "unknown": 6,
-        "borderline": 8
-      },
-      "retention": 0.93,
-      "wilson_95": [
-        0.8859451911438936,
-        0.9578478281716571
+        0.839073090026985,
+        0.926227555398747
       ],
       "qualifies": false
     }

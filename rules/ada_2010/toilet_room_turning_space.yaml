@@ -64,5 +64,5 @@ jurisdiction: null
 effective_date: 2012-03-15
 superseded_date: null
 amends: null
-verified_by: "Not author-verified. First check: Claude Code, 2026-11-05: values read from the ada.gov text; every quote is machine-matched to the snapshot. Second check: Claude Opus (independent LLM review), 2026-11-22: section numbers, values, units and quotes confirmed against the snapshot; meaning notes are in docs/rule_verification.md"
+verified_by: "Author-verified: Sachi Kothari, 2026-12-10, against the 2010 ADA Standards on ada.gov and the stored snapshot. Limits accepted: Knee and toe clearance under modelled fixtures is not credited and the 213.2 exceptions are not applied, so a room that complies, or need not, can show a fail; only rooms typed bathroom are checked. Earlier model checks: docs/rule_verification.md"
 status: verified

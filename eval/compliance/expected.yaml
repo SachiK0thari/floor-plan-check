@@ -14,7 +14,7 @@ plans:
       ada2010.toilet-room-turning-space:
         C: not_applicable
       ada2010.walking-surface-clear-width:
-        C: pass
+        C: unknown
     groups:
       ada2010.door-clear-width:
         room:C: pass
