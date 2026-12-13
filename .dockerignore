@@ -1,0 +1,18 @@
+# Nothing enters the image unless it is listed here, so .env, out/, data/ and model
+# weights cannot be copied in by mistake.
+*
+!pyproject.toml
+!uv.lock
+!plancheck
+!rules
+!configs
+!web
+!eval
+eval/*
+!eval/rag
+eval/rag/*
+!eval/rag/citation_labels.yaml
+**/__pycache__
+**/*.pyc
+**/.env*
+**/.DS_Store

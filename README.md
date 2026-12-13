@@ -77,6 +77,14 @@ make web
 
 Open http://127.0.0.1:8000 for local drawing-location review, manual authority selection, confirmation and saved project drafts. Supported semantic DXF/tagged PDF drawings can run an explicitly selected ADA reference comparison, which shows the plan beside the findings table and offers the reports and model exports as downloads. To try it, upload `out/demo/sample-office/source.dxf`. With `OPENROUTER_API_KEY` set in `.env`, an "Explain findings" button adds a plain-language explanation to each finding that needs attention; the model writes the words and PlanCheck fills in every number and citation. OCR and local-code execution remain pending. See [location evidence](docs/location-evidence.md#local-confirmation-webpage).
 
+## Public demo
+
+```sh
+make public-demo
+```
+
+Open http://127.0.0.1:8080 for the sample-only version of the page: three synthetic plans with their findings, saved explanations and downloads, and a button that runs the checks again. It takes no uploads, stores nothing and calls no model, so it needs no API key. `make image` builds it as a container; [deployment](docs/deployment.md) covers hosting it.
+
 ## How it decides
 
 Every pass or fail comes from a deterministic geometry check on the building model. Each measurement carries an uncertainty, and a result is only called a pass or a fail when the measurement clears the requirement by more than that uncertainty. A language model explains results and cites code text; it never decides them.

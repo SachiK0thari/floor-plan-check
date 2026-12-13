@@ -22,3 +22,18 @@ jobs:
       - run: make validate-rules
       - run: make eval
       - run: node --check web/app.js
+
+  # The public demo's image must build (which checks the samples), start and run a check.
+  demo-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: make image
+      - run: docker run -d --name demo --read-only --tmpfs /tmp --memory 512m -p 8080:8080 plancheck-demo
+      - run: curl --fail --silent --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:8080/api/health
+      - name: Run the checks on the first sample
+        run: |
+          body=$(curl --fail --silent http://127.0.0.1:8080/api/projects | jq -c '.[0] | {id, revision}')
+          curl --fail --silent -d "$body" http://127.0.0.1:8080/api/run | jq -e '.run_seconds > 0'
+      - if: failure()
+        run: docker logs demo

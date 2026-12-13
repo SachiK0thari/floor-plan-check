@@ -1,4 +1,6 @@
 'use strict';
+// Set by plancheck.public_demo: sample plans only, with no uploads, saving or model calls.
+const PUBLIC_DEMO = document.documentElement.hasAttribute('data-public-demo');
 const $ = id => document.getElementById(id);
 let current = null, evidence = null, proposal = null, uploadId = null;
 let saved = [], dirty = false, busy = false, explainerInfo = null;
@@ -136,7 +138,10 @@ function notesCell(finding, explanation) {
 function explainControls(box, result) {
   const wrap = node('div', ''); wrap.className = 'explain';
   const run = result.explanations;
-  if (run) {
+  if (run && PUBLIC_DEMO) {
+    wrap.append(node('p', 'Explanations were written earlier by ' + run.model_id + ' and saved; nothing is sent to a model here. PlanCheck filled in every value and citation, and the model did not decide any verdict.' +
+      (run.unexplained.length ? ' ' + run.unexplained.length + (run.unexplained.length === 1 ? ' finding has' : ' findings have') + ' no explanation, because the author’s review found the saved text was not fully supported.' : '')));
+  } else if (run) {
     wrap.append(node('p', 'Explanations written by ' + run.model_id + ' through ' + run.service + '. PlanCheck filled in every value and citation; the model did not decide any verdict. ' +
       run.explanations.length + ' explained, ' + run.rejections.length + ' outputs rejected by the validator, ' + run.unexplained.length + ' left unexplained.'));
   } else if (explainerInfo && explainerInfo.available) {
@@ -273,7 +278,7 @@ function renderResults() {
 }
 async function refresh() {
   saved = await api('projects');
-  $('projects').replaceChildren(new Option('New plan', ''));
+  $('projects').replaceChildren(...(PUBLIC_DEMO ? [] : [new Option('New plan', '')]));
   for (const project of saved) $('projects').add(new Option(project.name, project.id));
   $('projects').value = current?.id || '';
 }
@@ -330,7 +335,8 @@ $('run').onclick = async () => {
   setBusy(true); $('results').replaceChildren(); message('Processing saved drawing, running ADA reference checks and preparing exports…');
   try {
     current = await api('run', {id: current.id, revision: current.revision});
-    renderResults(); await refresh(); message('Reference comparison complete. Review unknown findings and coverage. Local code is not checked.');
+    renderResults(); await refresh();
+    message(PUBLIC_DEMO ? 'The server ran the checks again in ' + current.run_seconds.toFixed(2) + ' s. The findings match the saved results.' : 'Reference comparison complete. Review unknown findings and coverage. Local code is not checked.');
   } catch (error) {
     message(error.message);
     try { await refresh(); current = saved.find(project => project.id === current.id); renderResults(); } catch { /* keep original error visible */ }
@@ -339,6 +345,13 @@ $('run').onclick = async () => {
 (async () => {
   try {
     await refresh();
+    if (PUBLIC_DEMO) {
+      document.title = 'PlanCheck · Sample plans';
+      const shared = new URLSearchParams(location.search).get('project');
+      $('projects').value = (saved.find(project => project.id === shared) || saved[0]).id;
+      $('projects').onchange(); controls();
+      return;
+    }
     for (const record of await api('authorities')) $('authorities').append(new Option(record.name, record.name));
     try { explainerInfo = await api('explainer'); } catch { explainerInfo = null; }
     // ?project=<id> reopens that saved plan, so a reload or a shared local link keeps its place.

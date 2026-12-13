@@ -1,4 +1,4 @@
-.PHONY: setup test lint format train-seg ingest-code validate-rules budget baselines eval eval-explain eval-explain-extend eval-explain-report api up web demo
+.PHONY: setup test lint format train-seg ingest-code validate-rules budget baselines eval eval-explain eval-explain-extend eval-explain-report api up web demo public-demo image
 
 # Targets that belong to a later milestone fail loudly instead of doing nothing.
 define NOT_YET
@@ -61,3 +61,12 @@ eval-explain-report:
 
 demo:
 	uv run python -m plancheck.demo
+
+# The public, sample-only demo at http://127.0.0.1:8080, from freshly checked samples.
+public-demo:
+	folder=$$(mktemp -d) && uv run python -m plancheck.public_demo prepare $$folder && \
+		uv run python -m plancheck.public_demo serve $$folder
+
+# The demo's container image, for the processor type Cloud Run uses (docs/deployment.md).
+image:
+	docker build --platform linux/amd64 -t plancheck-demo .
