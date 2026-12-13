@@ -6,7 +6,9 @@ No test touches the network.
 
 from __future__ import annotations
 
+import email.message
 import json
+import urllib.error
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -14,10 +16,12 @@ from typing import Any
 import pytest
 import yaml
 
-from plancheck.jurisdiction.census import parse_response
+from plancheck.jurisdiction.census import URL, CensusGeocoder, parse_response
+from plancheck.jurisdiction.providers import default_providers
 from plancheck.jurisdiction.resolve import (
     AdoptionRecord,
     Location,
+    LocationServiceError,
     load_adoption_records,
     resolve_jurisdiction,
 )
@@ -191,3 +195,86 @@ def test_record_slug_must_match_its_file_name(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="does not match the file name"):
         load_adoption_records(tmp_path)
+
+
+# ---------------------------------------------------------------- network failures and the cache
+
+
+class FlakyCensus(CensusGeocoder):
+    """The real client, with the HTTP exchange replaced by a script of outcomes."""
+
+    def __init__(self, outcomes: list[BaseException | str], **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.outcomes = outcomes
+        self.calls = 0
+
+    def _fetch(self, address: str) -> Location | None:
+        outcome = self.outcomes[min(self.calls, len(self.outcomes) - 1)]
+        self.calls += 1
+        if isinstance(outcome, BaseException):
+            raise outcome
+        return saved(outcome)
+
+
+@pytest.fixture
+def no_sleep(monkeypatch: pytest.MonkeyPatch) -> list[float]:
+    slept: list[float] = []
+    monkeypatch.setattr("plancheck.net.time.sleep", slept.append)
+    return slept
+
+
+def test_a_lookup_is_retried_after_a_transient_failure(no_sleep: list[float]) -> None:
+    unavailable = urllib.error.HTTPError(URL, 503, "busy", email.message.Message(), None)
+    census = FlakyCensus([unavailable, "white_house"])
+    location = census.locate("1600 Pennsylvania Ave NW, Washington, DC")
+    assert location is not None
+    assert location.root.name == "District of Columbia"
+    assert census.calls == 2
+    assert len(no_sleep) == 1
+
+
+def test_answers_are_cached_including_an_unmatched_address(no_sleep: list[float]) -> None:
+    census = FlakyCensus(["no_match"])
+    assert census.locate("Nowhere  Street") is None
+    assert census.locate("nowhere street") is None  # same address, other spacing and case
+    assert census.calls == 1
+
+
+def test_an_expired_answer_is_fetched_again() -> None:
+    census = FlakyCensus(["white_house"], cache_ttl_s=60)
+    census.locate("A")
+    census.cache._entries["a"] = (0.0, None)  # expire it
+    census.locate("A")
+    assert census.calls == 2
+
+
+def test_an_unreachable_service_raises_a_location_service_error(
+    no_sleep: list[float], caplog: pytest.LogCaptureFixture
+) -> None:
+    census = FlakyCensus([urllib.error.URLError(ConnectionRefusedError())], attempts=3)
+    with pytest.raises(LocationServiceError, match="could not be reached \\(URLError\\)"):
+        census.locate("10 Secret Lane")
+    assert census.calls == 3
+    assert "10 Secret Lane" not in caplog.text
+    assert len(census.cache) == 0  # a failure is not remembered
+
+
+def test_a_malformed_reply_is_not_retried(no_sleep: list[float]) -> None:
+    census = FlakyCensus([json.JSONDecodeError("bad", "x", 0)])
+    with pytest.raises(LocationServiceError, match="JSONDecodeError"):
+        census.locate("A")
+    assert census.calls == 1
+    assert no_sleep == []
+
+
+def test_resolution_falls_back_to_asking_when_the_service_is_down(no_sleep: list[float]) -> None:
+    census = FlakyCensus([TimeoutError()], attempts=2)
+    result = resolve_jurisdiction("1 Main St", census, load_adoption_records())
+    assert result.location is None
+    assert result.jurisdiction is None
+    assert "could not be reached (TimeoutError)" in result.notes[0]
+    assert "Enter the jurisdiction by hand" in result.notes[0]
+
+
+def test_the_default_provider_is_shared_so_its_cache_lasts() -> None:
+    assert default_providers()["US"] is default_providers()["US"]

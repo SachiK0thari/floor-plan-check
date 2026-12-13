@@ -6,11 +6,18 @@ question a jurisdiction lookup has to answer.
 
 Using it sends the site address to the Census Bureau. Callers decide whether to do
 that; nothing in this module runs unless ``locate`` is called.
+
+A lookup that fails for a reason that may pass (a timeout, a dropped connection, HTTP 429
+or 5xx) is retried with backoff (``plancheck.net``). Answers are kept for 30 minutes, so
+saving the same address again does not send it again. When the service cannot be reached
+at all, ``locate`` raises ``LocationServiceError`` and the caller falls back to asking
+the user for the authority.
 """
 
 from __future__ import annotations
 
 import json
+import logging
 import ssl
 import urllib.parse
 import urllib.request
@@ -18,7 +25,15 @@ from typing import Any, Literal
 
 import truststore
 
-from plancheck.jurisdiction.resolve import Authority, Location, census_authority_id
+from plancheck.jurisdiction.resolve import (
+    Authority,
+    Location,
+    LocationServiceError,
+    census_authority_id,
+)
+from plancheck.net import TTLCache, failure_kind, with_retries
+
+log = logging.getLogger(__name__)
 
 Level = Literal["state", "county", "place"]
 
@@ -74,12 +89,39 @@ class CensusGeocoder:
     country = "US"
     service = SERVICE
 
-    def __init__(self, timeout_s: float = 30.0) -> None:
+    def __init__(
+        self,
+        timeout_s: float = 30.0,
+        *,
+        attempts: int = 3,
+        cache_ttl_s: float = 30 * 60,
+    ) -> None:
         self.timeout_s = timeout_s
+        self.attempts = attempts
+        self.cache: TTLCache[str, Location | None] = TTLCache(cache_ttl_s)
         # Use the operating system's certificate store.
         self._tls = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 
     def locate(self, address: str) -> Location | None:
+        key = " ".join(address.split()).casefold()
+        found, cached = self.cache.get(key)
+        if found:
+            return cached
+        try:
+            location = with_retries(
+                lambda: self._fetch(address), service=SERVICE, attempts=self.attempts
+            )
+        except (OSError, ValueError) as error:
+            # OSError covers URLError, HTTPError and timeouts; ValueError a reply that is
+            # not JSON. The address is not logged.
+            log.warning("%s: lookup failed: %s", SERVICE, failure_kind(error))
+            raise LocationServiceError(
+                f"The {SERVICE} could not be reached ({failure_kind(error)})."
+            ) from None
+        self.cache.put(key, location)
+        return location
+
+    def _fetch(self, address: str) -> Location | None:
         query = urllib.parse.urlencode(
             {
                 "address": address,

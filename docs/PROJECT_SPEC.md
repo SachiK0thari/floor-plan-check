@@ -250,6 +250,8 @@ Design notes on this contract:
 
 ## 6. Repository structure
 
+This is the target layout. A package is created when its milestone adds code to it, so folders for later milestones (`preprocess/`, `segmentation/`, `vectorize/`, `openings/`, `ocr/`, `scale/`, `rooms/`, `egress/`) do not exist yet; empty placeholder packages were removed on December 13, 2026. `plancheck/net.py` (retries, rate limit and cache for outside services) and `plancheck/mcp_server.py` (the checks as MCP tools, [mcp.md](mcp.md)) are not shown below.
+
 ```
 plancheck/
 ├── README.md

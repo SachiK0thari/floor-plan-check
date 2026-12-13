@@ -7,9 +7,17 @@ authority (``resolve.resolve_address``).
 
 from __future__ import annotations
 
+from functools import cache
+
 from plancheck.jurisdiction.census import CensusGeocoder
 from plancheck.jurisdiction.resolve import LocationProvider
 
 
+@cache
+def _census() -> CensusGeocoder:
+    # One shared instance, so its answer cache lasts for the life of the process.
+    return CensusGeocoder()
+
+
 def default_providers() -> dict[str, LocationProvider]:
-    return {"US": CensusGeocoder()}
+    return {"US": _census()}

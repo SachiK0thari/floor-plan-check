@@ -1,4 +1,4 @@
-.PHONY: setup test lint format train-seg ingest-code validate-rules budget baselines eval eval-explain eval-explain-extend eval-explain-report api up web demo public-demo image
+.PHONY: setup test lint format train-seg ingest-code validate-rules budget baselines eval eval-explain eval-explain-extend eval-explain-report api up web demo public-demo image mcp
 
 # Targets that belong to a later milestone fail loudly instead of doing nothing.
 define NOT_YET
@@ -61,6 +61,10 @@ eval-explain-report:
 
 demo:
 	uv run python -m plancheck.demo
+
+# The checks as tools for an AI assistant, over MCP on standard input and output (docs/mcp.md).
+mcp:
+	uv run --extra mcp python -m plancheck.mcp_server
 
 # The public, sample-only demo at http://127.0.0.1:8080, from freshly checked samples.
 public-demo:

@@ -20,5 +20,15 @@ reasoning: false
 # How many times the model may try one explanation before the finding is left unexplained.
 max_attempts: 2
 
+# Within one try, how many times a call is sent when the service answers HTTP 429 or 5xx or
+# the connection drops. The wait doubles each time, and the service's Retry-After header
+# wins. A timeout is not retried. See plancheck/net.py.
+retry_attempts: 3
+
+# The most calls that may start in any minute, shared by the parallel workers: one every
+# 0.5 s. The seven-room sample's 18 findings took 3 to 6 s to explain, so this barely slows
+# a small run; it stops a large run from tripping the service's own limit.
+requests_per_minute: 120
+
 # Findings with these verdicts are explained.
 verdicts: [fail, borderline, unknown]

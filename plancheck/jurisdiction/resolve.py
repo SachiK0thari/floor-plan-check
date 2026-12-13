@@ -108,9 +108,20 @@ class Location(_Base):
         return next((a for a in self.authorities if a.level == level), None)
 
 
+class LocationServiceError(RuntimeError):
+    """The location service could not answer, even after retrying.
+
+    This is not the same as an address the service could not match. Resolution falls back
+    to asking the user for the authority, as it does for a country with no provider.
+    """
+
+
 class Geocoder(Protocol):
     def locate(self, address: str) -> Location | None:
-        """The location of an address, or None if the address cannot be matched."""
+        """The location of an address, or None if the address cannot be matched.
+
+        Raises ``LocationServiceError`` when the service cannot be reached.
+        """
         ...
 
 
@@ -289,7 +300,16 @@ def resolve_jurisdiction(
     address: str, geocoder: Geocoder, records: list[AdoptionRecord]
 ) -> Resolution:
     """Propose the jurisdiction for a site address with one location provider."""
-    location = geocoder.locate(address)
+    try:
+        location = geocoder.locate(address)
+    except LocationServiceError as error:
+        return Resolution(
+            address=address,
+            location=None,
+            authority=None,
+            jurisdiction=None,
+            notes=[f"{error} Enter the jurisdiction by hand, or try the lookup again later."],
+        )
     if location is None:
         return Resolution(
             address=address,

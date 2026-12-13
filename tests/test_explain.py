@@ -26,7 +26,13 @@ from plancheck.export.dxf import export_dxf
 from plancheck.local_projects import LocalProjects, SaveRequest
 from plancheck.pipeline import EXPLANATIONS_FILE, process
 from plancheck.rag import client as client_module
-from plancheck.rag.client import KEY_NAME, LLMError, OpenRouterClient, load_api_key
+from plancheck.rag.client import (
+    KEY_NAME,
+    LLMError,
+    OpenRouterClient,
+    default_client,
+    load_api_key,
+)
 from plancheck.rag.explain import (
     SYSTEM_PROMPT,
     ExplanationRun,
@@ -279,14 +285,18 @@ def test_no_key_means_explanations_are_off(monkeypatch: pytest.MonkeyPatch) -> N
 
 class _Stub(BaseHTTPRequestHandler):
     reply: ClassVar[tuple[int, dict[str, Any]]] = (200, {})
+    # Replies sent first, in order, before ``reply``: status, body, extra headers.
+    script: ClassVar[list[tuple[int, dict[str, Any], dict[str, str]]]] = []
     seen: ClassVar[list[tuple[str | None, dict[str, Any]]]] = []
 
     def do_POST(self) -> None:
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         _Stub.seen.append((self.headers.get("Authorization"), body))
-        status, data = _Stub.reply
+        status, data, headers = _Stub.script.pop(0) if _Stub.script else (*_Stub.reply, {})
         payload = json.dumps(data).encode()
         self.send_response(status)
+        for name, value in headers.items():
+            self.send_header(name, value)
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
@@ -302,6 +312,7 @@ def stub() -> Iterator[str]:
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     _Stub.seen = []
+    _Stub.script = []
     try:
         yield f"http://127.0.0.1:{server.server_port}/api/v1"
     finally:
@@ -341,10 +352,91 @@ def test_openrouter_errors_never_echo_the_key(
 
 def test_unreachable_service_is_a_clear_error() -> None:
     client = OpenRouterClient(
-        "k", "m", service="Stub", base_url="http://127.0.0.1:9/api/v1", timeout_s=2
+        "k",
+        "m",
+        service="Stub",
+        base_url="http://127.0.0.1:9/api/v1",
+        timeout_s=2,
+        retry_attempts=1,
     )
     with pytest.raises(LLMError, match="could not be reached"):
         client.complete("system", "user")
+
+
+def test_a_rate_limited_call_is_retried_after_the_wait_the_service_asks_for(
+    stub: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    slept: list[float] = []
+    monkeypatch.setattr("plancheck.net.time.sleep", slept.append)
+    _Stub.script = [
+        (429, {"error": {"message": "Rate limit exceeded"}}, {"Retry-After": "3"}),
+        (503, {"error": {"message": "Overloaded"}}, {}),
+    ]
+    _Stub.reply = (200, {"choices": [{"message": {"content": "Third time."}}]})
+    client = OpenRouterClient("secret-key", "m", service="Stub", base_url=stub)
+    assert client.complete("s", "u") == "Third time."
+    assert len(_Stub.seen) == 3
+    assert slept[0] == 3.0
+    assert 1.0 <= slept[1] <= 2.0  # base 1 s doubled, times a jitter factor of 0.5 to 1
+
+
+def test_retries_give_up_with_the_services_last_answer(
+    stub: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr("plancheck.net.time.sleep", lambda _: None)
+    _Stub.reply = (429, {"error": {"message": "Rate limit exceeded"}})
+    client = OpenRouterClient("secret-key", "m", service="Stub", base_url=stub, retry_attempts=2)
+    with pytest.raises(LLMError, match="HTTP 429: Rate limit exceeded") as error:
+        client.complete("s", "u")
+    assert len(_Stub.seen) == 2
+    assert "secret-key" not in str(error.value)
+
+
+def test_an_authentication_failure_is_not_retried(stub: str) -> None:
+    _Stub.reply = (401, {"error": {"message": "No auth credentials found"}})
+    client = OpenRouterClient("k", "m", service="Stub", base_url=stub)
+    with pytest.raises(LLMError, match="HTTP 401"):
+        client.complete("s", "u")
+    assert len(_Stub.seen) == 1
+
+
+def test_a_timeout_is_not_retried(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[object] = []
+
+    def slow(*args: object, **kwargs: object) -> object:
+        calls.append(args)
+        raise TimeoutError
+
+    monkeypatch.setattr("plancheck.rag.client.urllib.request.urlopen", slow)
+    client = OpenRouterClient("k", "m", service="Stub", base_url="http://127.0.0.1:9/api/v1")
+    with pytest.raises(LLMError, match="could not be reached: TimeoutError"):
+        client.complete("s", "u")
+    assert len(calls) == 1
+
+
+def test_calls_wait_for_the_rate_limit(stub: str, monkeypatch: pytest.MonkeyPatch) -> None:
+    waits: list[float] = []
+
+    def wait(self: object) -> float:
+        waits.append(1.0)
+        return 0.0
+
+    monkeypatch.setattr("plancheck.net.RateLimiter.wait", wait)
+    _Stub.reply = (200, {"choices": [{"message": {"content": "Text."}}]})
+    client = OpenRouterClient("k", "m", service="Stub", base_url=stub, requests_per_minute=60)
+    client.complete("s", "u")
+    client.complete("s", "u")
+    assert waits == [1.0, 1.0]
+
+
+def test_the_configured_client_has_retries_and_a_rate_limit(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    client = default_client()
+    assert client._retry_attempts == 3
+    assert client._limiter is not None
+    assert client._limiter.interval_s == pytest.approx(0.5)
 
 
 # --- saved projects and the page -------------------------------------------------------------
